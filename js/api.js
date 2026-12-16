@@ -16,15 +16,21 @@ const LANG_CODE = {
   spa: "spa",
 };
 
+const RU_FEATURED =
+  "достоевский OR толстой OR булгаков OR чехов OR пушкин OR гоголь OR тургенев";
+
 const RU_QUERY = {
-  "": "роман",
-  "subject:fiction": "роман",
+  "": RU_FEATURED,
+  "subject:fiction": RU_FEATURED,
   dostoevsky: "достоевский",
   tolstoy: "толстой",
   "harry potter": "гарри поттер",
   "jane austen": "джейн остин",
   "stephen king": "стив\u0435н кинг",
 };
+
+const HIDDEN_WORKS = ["/works/OL965042W"];
+const HIDDEN_TITLES = ["истребитель закона"];
 
 const cache = new Map();
 
@@ -135,7 +141,7 @@ function localizeQuery(query, language) {
   if (Object.prototype.hasOwnProperty.call(RU_QUERY, key)) {
     return RU_QUERY[key];
   }
-  return query.trim() || "роман";
+  return query.trim() || RU_FEATURED;
 }
 
 function matchesLanguage(book, language) {
@@ -168,11 +174,19 @@ function inYearRange(book, filters) {
   return true;
 }
 
+function isHidden(book) {
+  if (HIDDEN_WORKS.indexOf(book.id) !== -1) {
+    return true;
+  }
+  const title = (book.title || "").trim().toLowerCase();
+  return HIDDEN_TITLES.indexOf(title) !== -1;
+}
+
 function uniqueBooks(list) {
   const seen = new Set();
   const result = [];
   list.forEach((book) => {
-    if (!book.id || seen.has(book.id)) {
+    if (!book.id || seen.has(book.id) || isHidden(book)) {
       return;
     }
     seen.add(book.id);
@@ -233,9 +247,11 @@ export async function searchBooks(query, filters) {
   const q = localizeQuery(query, language);
   const limit = language ? 80 : 16;
   const works = await searchWorks(q, filters, limit);
-  let books = works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters));
+  let books = uniqueBooks(
+    works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters))
+  );
 
-  if (language && books.length < 12) {
+  if (language && books.length < 16) {
     const editions = await searchEditions(q, language);
     books = uniqueBooks(books.concat(editions)).filter(
       (book) => matchesLanguage(book, language) && inYearRange(book, filters)
@@ -249,7 +265,7 @@ export async function searchBooks(query, filters) {
     }
     return (right.coverId ? 1 : 0) - (left.coverId ? 1 : 0);
   });
-  const visible = books.slice(0, 16);
+  const visible = books.slice(0, language === "rus" ? 24 : 16);
   return {
     total: language ? books.length : works.total,
     books: visible,
