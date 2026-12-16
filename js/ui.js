@@ -55,6 +55,16 @@ function makeButton(action, id, text, className) {
   return button;
 }
 
+function makeOpenLibraryLink(id) {
+  const link = document.createElement("a");
+  link.className = "ghost lib-link";
+  link.href = "https://openlibrary.org" + id;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Открыть на Open Library";
+  return link;
+}
+
 export function showMessage(box, text, kind) {
   box.replaceChildren();
   box.className = "messages " + kind;
@@ -116,7 +126,9 @@ export function renderDetail(root, work, onShelf) {
   [
     "Первая публикация: " + yearOf(work),
     work.pages ? "Страниц: " + work.pages : "Число страниц не указано",
-    "Изданий в каталоге: " + work.editions,
+    typeof work.editions === "number"
+      ? "Изданий в каталоге: " + work.editions
+      : "Число изданий не указано",
     onShelf ? "Уже на полке: " + STATUS_LABEL[onShelf.status] : "На полке пока нет",
   ].forEach((line) => {
     facts.append(el("li", "", line));
@@ -164,7 +176,17 @@ export function renderDetail(root, work, onShelf) {
   } else {
     actions.append(makeButton("save", work.id, "Добавить на полку", ""));
   }
+  if (work.id && work.id.indexOf("/works/") === 0) {
+    actions.append(makeOpenLibraryLink(work.id));
+  }
   body.append(actions);
+  body.append(
+    el(
+      "p",
+      "muted",
+      "Полный текст в этом приложении не открывается. На Open Library у части книг есть Read или Borrow."
+    )
+  );
 
   layout.append(body);
   root.append(layout);
