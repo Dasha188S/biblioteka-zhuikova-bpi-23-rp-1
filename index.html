@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Библиотека</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Клиентское приложение</p>
+            <h1>Библиотека</h1>
+          </div>
+        </div>
+        <nav>
+          <button type="button" data-view="catalog" class="active">Каталог</button>
+          <button type="button" data-view="shelf">
+            Моя полка <span id="shelf-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div id="messages" class="messages" hidden></div>
+
+      <section id="catalog-view">
+        <div class="hero">
+          <h2>Каталог книг Open Library</h2>
+          <p>
+            Ищите издание, открывайте карточку и сохраняйте его на личную полку.
+            Полка остаётся в браузере после обновления страницы.
+          </p>
+        </div>
+
+        <form id="search-form" class="search-card">
+          <label class="grow">
+            Название или автор
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Например: Dostoevsky, Harry Potter, Tolstoy"
+            />
+          </label>
+          <label>
+            Язык
+            <select id="language">
+              <option value="">Все</option>
+              <option value="rus">Русский</option>
+              <option value="eng">Английский</option>
+              <option value="fra">Французский</option>
+              <option value="ger">Немецкий</option>
+              <option value="spa">Испанский</option>
+            </select>
+          </label>
+          <label>
+            Год от
+            <input id="year-from" type="number" min="1000" max="2026" placeholder="от" />
+          </label>
+          <label>
+            Год до
+            <input id="year-to" type="number" min="1000" max="2026" placeholder="до" />
+          </label>
+          <label>
+            Сортировка
+            <select id="sort">
+              <option value="">По релевантности</option>
+              <option value="editions">По числу изданий</option>
+              <option value="rating">По рейтингу</option>
+              <option value="new">Сначала новые</option>
+              <option value="old">Сначала старые</option>
+            </select>
+          </label>
+          <button type="submit" class="search-btn">Найти</button>
+        </form>
+
+        <div id="chips" class="chips"></div>
+        <p id="catalog-meta" class="meta-line"></p>
+        <div id="catalog" class="grid"></div>
+      </section>
+
+      <section id="detail-view" hidden>
+        <button type="button" id="back-catalog" class="ghost">← К каталогу</button>
+        <div id="detail"></div>
+      </section>
+
+      <section id="shelf-view" hidden>
+        <div class="hero compact">
+          <h2>Моя полка</h2>
+          <p>Книги, которые вы сохранили. Статус и список не пропадут после обновления.</p>
+        </div>
+        <div class="toolbar">
+          <label class="grow">
+            Поиск на полке
+            <input id="shelf-search" type="search" autocomplete="off" placeholder="Название или автор" />
+          </label>
+          <label>
+            Статус
+            <select id="shelf-status">
+              <option value="">Все</option>
+              <option value="want">Хочу прочитать</option>
+              <option value="reading">Читаю</option>
+              <option value="done">Прочитано</option>
+            </select>
+          </label>
+          <label>
+            Сортировка
+            <select id="shelf-sort">
+              <option value="added">Сначала новые записи</option>
+              <option value="title">По названию</option>
+              <option value="year">По году</option>
+              <option value="status">По статусу</option>
+            </select>
+          </label>
+        </div>
+        <div id="shelf" class="grid"></div>
+      </section>
+    </main>
+  </body>
+</html>
