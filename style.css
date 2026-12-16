@@ -231,6 +231,12 @@ nav button.active {
   overflow: hidden;
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .cover {
   aspect-ratio: 2 / 3;
   background: #d9c3a6;
@@ -256,6 +262,16 @@ nav button.active {
 .card-body,
 .detail-body {
   padding: 14px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body .actions {
+  margin-top: auto;
 }
 
 .card h3 {
