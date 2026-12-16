@@ -170,7 +170,7 @@ async function applySearch(query, fromChip) {
   const label = trimmed || "художественная литература";
   lastQueryLabel = fromChip || label;
   const filters = { ...parsed.filters };
-  if (!trimmed && !filters.sort) {
+  if (!trimmed && !filters.sort && filters.language !== "rus") {
     filters.sort = "editions";
   }
   showMessage(messages, "Загрузка...", "info");

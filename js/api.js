@@ -4,8 +4,27 @@
 */
 
 const SEARCH_URL = "https://openlibrary.org/search.json";
+const EDITIONS_URL = "https://openlibrary.org/search/editions.json";
 const WORK_URL = "https://openlibrary.org";
 const COVER_URL = "https://covers.openlibrary.org/b/id/";
+
+const LANG_CODE = {
+  rus: "rus",
+  eng: "eng",
+  fra: "fre",
+  ger: "ger",
+  spa: "spa",
+};
+
+const RU_QUERY = {
+  "": "роман",
+  "subject:fiction": "роман",
+  dostoevsky: "достоевский",
+  tolstoy: "толстой",
+  "harry potter": "гарри поттер",
+  "jane austen": "джейн остин",
+  "stephen king": "стив\u0435н кинг",
+};
 
 const cache = new Map();
 
@@ -34,6 +53,30 @@ function asCover(value) {
   return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
 }
 
+function hasCyrillic(text) {
+  const letters = (text || "").replace(/[^A-Za-zА-Яа-яЁёІіЇїЄє]/g, "");
+  if (!letters) {
+    return false;
+  }
+  const cyrillic = (letters.match(/[\u0400-\u04FF]/g) || []).length;
+  return cyrillic / letters.length >= 0.5;
+}
+
+function workId(raw) {
+  const key = Array.isArray(raw) ? raw[0] : raw;
+  if (!key) {
+    return "";
+  }
+  const value = String(key);
+  if (value.indexOf("/works/") === 0) {
+    return value;
+  }
+  if (value.indexOf("OL") === 0) {
+    return "/works/" + value;
+  }
+  return "";
+}
+
 export function coverUrl(coverId, size) {
   if (!asCover(coverId)) {
     return "";
@@ -57,6 +100,22 @@ export function normalizeBook(doc) {
   };
 }
 
+function normalizeEdition(doc) {
+  const years = asList(doc.publish_year).filter((year) => typeof year === "number");
+  const authors = asList(doc.author_name).map((name) => String(name)).filter(Boolean);
+  return {
+    id: workId(doc.work_key),
+    title: String(doc.title || "Без названия"),
+    authors: authors.join(", "),
+    year: years.length > 0 ? years[0] : null,
+    coverId: asCover(doc.cover_i),
+    pages: asYear(doc.number_of_pages),
+    editions: 0,
+    languages: asList(doc.language).map((code) => String(code)),
+    subjects: [],
+  };
+}
+
 function descriptionOf(work) {
   const raw = work && work.description;
   if (typeof raw === "string") {
@@ -68,7 +127,61 @@ function descriptionOf(work) {
   return "";
 }
 
-export async function searchBooks(query, filters) {
+function localizeQuery(query, language) {
+  if (language !== "rus") {
+    return query;
+  }
+  const key = query.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(RU_QUERY, key)) {
+    return RU_QUERY[key];
+  }
+  return query.trim() || "роман";
+}
+
+function matchesLanguage(book, language) {
+  if (!language) {
+    return true;
+  }
+  if (language === "rus") {
+    return hasCyrillic(book.title);
+  }
+  if (language === "eng") {
+    return !hasCyrillic(book.title);
+  }
+  const code = LANG_CODE[language] || language;
+  return book.languages.indexOf(code) !== -1 || !hasCyrillic(book.title);
+}
+
+function inYearRange(book, filters) {
+  if (filters.yearFrom === null && filters.yearTo === null) {
+    return true;
+  }
+  if (book.year === null) {
+    return false;
+  }
+  if (filters.yearFrom !== null && book.year < filters.yearFrom) {
+    return false;
+  }
+  if (filters.yearTo !== null && book.year > filters.yearTo) {
+    return false;
+  }
+  return true;
+}
+
+function uniqueBooks(list) {
+  const seen = new Set();
+  const result = [];
+  list.forEach((book) => {
+    if (!book.id || seen.has(book.id)) {
+      return;
+    }
+    seen.add(book.id);
+    result.push(book);
+  });
+  return result;
+}
+
+async function searchWorks(query, filters, limit) {
   const params = new URLSearchParams();
   let q = query.trim();
   if (filters.yearFrom !== null || filters.yearTo !== null) {
@@ -77,22 +190,69 @@ export async function searchBooks(query, filters) {
     q += " first_publish_year:[" + from + " TO " + to + "]";
   }
   params.set("q", q);
-  params.set("limit", "16");
+  params.set("limit", String(limit));
   params.set(
     "fields",
     "key,title,author_name,first_publish_year,cover_i,language,edition_count,number_of_pages_median,subject"
   );
-  if (filters.language) {
-    params.set("language", filters.language);
+  const code = LANG_CODE[filters.language] || filters.language;
+  if (code) {
+    params.set("language", code);
   }
   if (filters.sort) {
     params.set("sort", filters.sort);
   }
   const data = await readJson(SEARCH_URL + "?" + params.toString());
-  const docs = asList(data.docs).map(normalizeBook).filter((book) => book.id.indexOf("/works/") === 0);
+  const docs = asList(data.docs)
+    .map(normalizeBook)
+    .filter((book) => book.id.indexOf("/works/") === 0);
   return {
     total: typeof data.numFound === "number" ? data.numFound : docs.length,
     books: docs,
+  };
+}
+
+async function searchEditions(query, language) {
+  const code = LANG_CODE[language] || language;
+  const params = new URLSearchParams();
+  params.set("q", query.trim());
+  params.set("language", code);
+  params.set("limit", "40");
+  params.set(
+    "fields",
+    "key,title,author_name,cover_i,language,work_key,publish_year,number_of_pages"
+  );
+  const data = await readJson(EDITIONS_URL + "?" + params.toString());
+  return asList(data.docs)
+    .map(normalizeEdition)
+    .filter((book) => book.id.indexOf("/works/") === 0);
+}
+
+export async function searchBooks(query, filters) {
+  const language = filters.language;
+  const q = localizeQuery(query, language);
+  const limit = language ? 80 : 16;
+  const works = await searchWorks(q, filters, limit);
+  let books = works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters));
+
+  if (language && books.length < 12) {
+    const editions = await searchEditions(q, language);
+    books = uniqueBooks(books.concat(editions)).filter(
+      (book) => matchesLanguage(book, language) && inYearRange(book, filters)
+    );
+  }
+
+  books.sort((left, right) => {
+    const editions = (right.editions || 0) - (left.editions || 0);
+    if (editions !== 0) {
+      return editions;
+    }
+    return (right.coverId ? 1 : 0) - (left.coverId ? 1 : 0);
+  });
+  const visible = books.slice(0, 16);
+  return {
+    total: language ? books.length : works.total,
+    books: visible,
   };
 }
 
