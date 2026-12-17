@@ -1,5 +1,5 @@
 /*
-  Подписи интерфейса. Книги из каталога не переводятся.
+  Подписи интерфейса и русские названия книг в фильтре «Русский».
   rus и пустой фильтр — русский UI, eng — английский.
 */
 
@@ -172,13 +172,72 @@ const STRINGS = {
   },
 };
 
+const BOOK_NAMES = [
+  { ids: ["/works/OL34322905W"], en: "Mara i Morok", ru: "Мара и Морок", authorEn: "Arden Liya", authorRu: "Лия Арден" },
+  { ids: ["/works/OL34322906W"], en: "Mara i Morok. Osobennaia Ten", ru: "Мара и Морок. Особенная Тень", authorEn: "Arden Liia", authorRu: "Лия Арден" },
+  { ids: ["/works/OL18020194W"], en: "It Ends With Us", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+  { ids: ["/works/OL2010879W"], en: "Rich Dad, Poor Dad", ru: "Богатый папа, бедный папа", authorEn: "Robert T. Kiyosaki", authorRu: "Роберт Кийосаки" },
+  { en: "Rich Dad Poor Dad", ru: "Богатый папа, бедный папа", authorEn: "Robert T. Kiyosaki", authorRu: "Роберт Кийосаки" },
+  { ids: ["/works/OL18147687W"], en: "The Body Keeps the Score", ru: "Тело помнит всё", authorEn: "Bessel van der Kolk", authorRu: "Бессел ван дер Колк" },
+  { ids: ["/works/OL66554W"], en: "Pride and Prejudice", ru: "Гордость и предубеждение", authorEn: "Jane Austen", authorRu: "Джейн Остин" },
+  { ids: ["/works/local-princess-ardena"], en: "The Games of Kings. Princess Arden", ru: "Игры королей. Принцесса Ардена", authorEn: "Sophie Henri", authorRu: "Софи Анри" },
+  { en: "Atomic Habits", ru: "Атомные привычки", authorEn: "James Clear", authorRu: "Джеймс Клир" },
+  { en: "The Hunger Games", ru: "Голодные игры", authorEn: "Suzanne Collins", authorRu: "Сьюзен Коллинз" },
+  { en: "Twilight", ru: "Сумерки", authorEn: "Stephenie Meyer", authorRu: "Стефани Майер" },
+  { en: "Fourth Wing", ru: "Четвёртое крыло", authorEn: "Rebecca Yarros", authorRu: "Ребекка Яррос" },
+  { en: "A Court of Thorns and Roses", ru: "Двор шипов и роз", authorEn: "Sarah J. Maas", authorRu: "Сара Маас" },
+  { en: "The Midnight Library", ru: "Полночная библиотека", authorEn: "Matt Haig", authorRu: "Мэтт Хейг" },
+  { en: "Normal People", ru: "Нормальные люди", authorEn: "Sally Rooney", authorRu: "Салли Руни" },
+  { en: "Project Hail Mary", ru: "Проект «Аве Мария»", authorEn: "Andy Weir", authorRu: "Энди Вейер" },
+  { en: "The Seven Husbands of Evelyn Hugo", ru: "Семь мужей Эвелин Хьюго", authorEn: "Taylor Jenkins Reid", authorRu: "Тейлор Дженкинс Рейд" },
+  { en: "Where the Crawdads Sing", ru: "Там, где раки поют", authorEn: "Delia Owens", authorRu: "Дилия Оуэнс" },
+  { en: "Ugly Love", ru: "Уродливая любовь", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+  { en: "Verity", ru: "Верити", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+  { en: "1984", ru: "1984", authorEn: "George Orwell", authorRu: "Джордж Оруэлл" },
+  { en: "Dune", ru: "Дюна", authorEn: "Frank Herbert", authorRu: "Фрэнк Герберт" },
+  { en: "Harry Potter", ru: "Гарри Поттер", authorEn: "J. K. Rowling", authorRu: "Дж. К. Роулинг" },
+  { en: "It Ends with Us", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+  { en: "Это заканчивается нами", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+];
+
+const BOOK_BY_ID = new Map();
+const BOOK_BY_TITLE = new Map();
+
+function normTitle(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-z0-9а-я]+/gi, " ")
+    .trim();
+}
+
+BOOK_NAMES.forEach((item) => {
+  (item.ids || []).forEach((id) => {
+    BOOK_BY_ID.set(id, item);
+  });
+  BOOK_BY_TITLE.set(normTitle(item.en), item);
+  BOOK_BY_TITLE.set(normTitle(item.ru), item);
+});
+
+function lookupBook(book) {
+  if (!book) {
+    return null;
+  }
+  if (book.id && BOOK_BY_ID.has(book.id)) {
+    return BOOK_BY_ID.get(book.id);
+  }
+  return BOOK_BY_TITLE.get(normTitle(book.title)) || null;
+}
+
 let locale = "ru";
+let catalogLang = "";
 
 export function uiLocale(languageFilter) {
   return languageFilter === "eng" ? "en" : "ru";
 }
 
 export function setLocale(languageFilter) {
+  catalogLang = languageFilter || "";
   locale = uiLocale(languageFilter);
   document.documentElement.lang = locale === "en" ? "en" : "ru";
   return locale;
@@ -186,6 +245,29 @@ export function setLocale(languageFilter) {
 
 export function currentLocale() {
   return locale;
+}
+
+export function displayTitle(book) {
+  const hit = lookupBook(book);
+  if (catalogLang === "eng") {
+    return (hit && hit.en) || book.title;
+  }
+  if (catalogLang === "rus") {
+    return (hit && hit.ru) || book.title;
+  }
+  return book.title;
+}
+
+export function displayAuthor(book) {
+  const hit = lookupBook(book);
+  const fallback = book.authors || "";
+  if (catalogLang === "eng") {
+    return (hit && hit.authorEn) || fallback;
+  }
+  if (catalogLang === "rus") {
+    return (hit && hit.authorRu) || fallback;
+  }
+  return fallback;
 }
 
 export function t(key, vars) {

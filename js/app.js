@@ -3,9 +3,9 @@
   Поиск книг, карточка издания и личная полка в localStorage.
 */
 
-import { loadWork, searchBooks } from "./api.js?v=8";
-import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=8";
-import { applyStatic, currentLocale, setLocale, t } from "./i18n.js?v=8";
+import { loadWork, searchBooks } from "./api.js?v=9";
+import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=9";
+import { applyStatic, currentLocale, displayTitle, setLocale, t } from "./i18n.js?v=9";
 import {
   renderCatalog,
   renderChips,
@@ -13,7 +13,7 @@ import {
   renderShelf,
   setShelfCount,
   showMessage,
-} from "./ui.js?v=8";
+} from "./ui.js?v=9";
 
 const FEATURED_QUERY = "subject:fiction";
 const CHIPS = [
@@ -237,7 +237,7 @@ async function openBook(book) {
     currentWork = work;
     renderDetail(detailRoot, work, bookById(work.id, shelf));
     showView("detail");
-    showMessage(messages, t("cardOf", { title: work.title }), "ok");
+    showMessage(messages, t("cardOf", { title: displayTitle(work) }), "ok");
   } catch (error) {
     currentWork = book;
     renderDetail(detailRoot, { ...book, description: "" }, bookById(book.id, shelf));
@@ -248,7 +248,7 @@ async function openBook(book) {
 
 function addToShelf(book) {
   if (bookById(book.id, shelf)) {
-    showMessage(messages, t("already", { title: book.title }), "error");
+    showMessage(messages, t("already", { title: displayTitle(book) }), "error");
     return;
   }
   shelf.push(toShelfItem(book, "want"));
@@ -256,7 +256,7 @@ function addToShelf(book) {
     if (currentWork && currentWork.id === book.id) {
       renderDetail(detailRoot, currentWork, bookById(book.id, shelf));
     }
-    showMessage(messages, t("added", { title: book.title }), "ok");
+    showMessage(messages, t("added", { title: displayTitle(book) }), "ok");
   }
 }
 
@@ -284,7 +284,7 @@ function changeStatus(id, status) {
     if (currentWork && currentWork.id === id) {
       renderDetail(detailRoot, currentWork, book);
     }
-    showMessage(messages, t("statusUpdated", { title: book.title }), "ok");
+    showMessage(messages, t("statusUpdated", { title: displayTitle(book) }), "ok");
   }
 }
 

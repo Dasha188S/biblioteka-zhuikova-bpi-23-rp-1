@@ -3,8 +3,8 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverSources } from "./api.js?v=8";
-import { t } from "./i18n.js?v=8";
+import { coverSources } from "./api.js?v=9";
+import { displayAuthor, displayTitle, t } from "./i18n.js?v=9";
 
 const STATUS_KEYS = ["want", "reading", "done"];
 
@@ -30,7 +30,11 @@ function el(tag, className, text) {
 }
 
 function authorsOf(book) {
-  return book.authors || t("authorUnknown");
+  return displayAuthor(book) || t("authorUnknown");
+}
+
+function titleOf(book) {
+  return displayTitle(book) || book.title;
 }
 
 function yearOf(book) {
@@ -41,11 +45,11 @@ function makeCover(book, size) {
   const wrap = el("div", "cover");
   const sources = coverSources(book.coverId, size);
   if (!sources.length) {
-    wrap.append(el("span", "cover-fallback", (book.title || "?").slice(0, 1)));
+    wrap.append(el("span", "cover-fallback", (titleOf(book) || "?").slice(0, 1)));
     return wrap;
   }
   const img = document.createElement("img");
-  img.alt = book.title;
+  img.alt = titleOf(book);
   img.referrerPolicy = "no-referrer";
   let index = 0;
   img.src = sources[0];
@@ -55,7 +59,7 @@ function makeCover(book, size) {
       img.src = sources[index];
       return;
     }
-    wrap.replaceChildren(el("span", "cover-fallback", (book.title || "?").slice(0, 1)));
+    wrap.replaceChildren(el("span", "cover-fallback", (titleOf(book) || "?").slice(0, 1)));
   });
   wrap.append(img);
   return wrap;
@@ -137,7 +141,7 @@ export function renderCatalog(root, books, emptyText) {
     const card = el("article", "card");
     card.append(makeCover(book, "M"));
     const body = el("div", "card-body");
-    body.append(el("h3", "", book.title));
+    body.append(el("h3", "", titleOf(book)));
     body.append(el("p", "by", authorsOf(book)));
     body.append(el("p", "muted", t("editionsLine", { year: yearOf(book), n: book.editions })));
     const actions = el("div", "actions");
@@ -156,7 +160,7 @@ export function renderDetail(root, work, onShelf) {
 
   const body = el("div", "detail-body");
   body.append(el("p", "eyebrow", t("cardEyebrow")));
-  body.append(el("h2", "", work.title));
+  body.append(el("h2", "", titleOf(work)));
   body.append(el("p", "by", authorsOf(work)));
 
   const facts = el("ul", "facts");
@@ -221,7 +225,7 @@ export function renderShelf(root, books, emptyText) {
     const card = el("article", "card");
     card.append(makeCover(book, "M"));
     const body = el("div", "card-body");
-    body.append(el("h3", "", book.title));
+    body.append(el("h3", "", titleOf(book)));
     body.append(el("p", "by", authorsOf(book)));
     body.append(el("p", "muted", yearOf(book) + " · " + statusLabel(book.status)));
 
