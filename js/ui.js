@@ -3,7 +3,7 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverUrl } from "./api.js";
+import { coverSources } from "./api.js";
 
 export const STATUS_LABEL = {
   want: "Хочу прочитать",
@@ -32,15 +32,22 @@ function yearOf(book) {
 
 function makeCover(book, size) {
   const wrap = el("div", "cover");
-  const src = coverUrl(book.coverId, size);
-  if (!src) {
+  const sources = coverSources(book.coverId, size);
+  if (!sources.length) {
     wrap.append(el("span", "cover-fallback", (book.title || "?").slice(0, 1)));
     return wrap;
   }
   const img = document.createElement("img");
   img.alt = book.title;
-  img.src = src;
+  img.referrerPolicy = "no-referrer";
+  let index = 0;
+  img.src = sources[0];
   img.addEventListener("error", () => {
+    index += 1;
+    if (index < sources.length) {
+      img.src = sources[index];
+      return;
+    }
     wrap.replaceChildren(el("span", "cover-fallback", (book.title || "?").slice(0, 1)));
   });
   wrap.append(img);

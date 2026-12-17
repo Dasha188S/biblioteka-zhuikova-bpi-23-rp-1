@@ -11,9 +11,6 @@ const COVER_URL = "https://covers.openlibrary.org/b/id/";
 const LANG_CODE = {
   rus: "rus",
   eng: "eng",
-  fra: "fre",
-  ger: "ger",
-  spa: "spa",
 };
 
 const RU_FEATURED =
@@ -114,11 +111,21 @@ function workId(raw) {
 }
 
 export function coverUrl(coverId, size) {
+  const sources = coverSources(coverId, size);
+  return sources[0] || "";
+}
+
+export function coverSources(coverId, size) {
   if (!asCover(coverId)) {
-    return "";
+    return [];
   }
   const kind = size === "L" ? "L" : "M";
-  return COVER_URL + coverId + "-" + kind + ".jpg?default=false";
+  const original = COVER_URL + coverId + "-" + kind + ".jpg";
+  const width = kind === "L" ? "480" : "240";
+  return [
+    "https://wsrv.nl/?url=" + encodeURIComponent(original) + "&w=" + width,
+    original + "?default=false",
+  ];
 }
 
 export function normalizeBook(doc) {
