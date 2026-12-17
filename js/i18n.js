@@ -1,6 +1,5 @@
 /*
-  Подписи интерфейса и русские названия книг в фильтре «Русский».
-  rus и пустой фильтр — русский UI, eng — английский.
+  Подписи интерфейса и названия книг по языку фильтра.
 */
 
 const STRINGS = {
@@ -175,6 +174,264 @@ const STRINGS = {
     fiction: "fiction",
     extraArdenAbout:
       "Romantic fantasy by Sophie Henri. This title is not in Open Library yet, so it is in the app collection.",
+  },
+  fr: {
+    title: "Bibliothèque",
+    eyebrow: "Application cliente",
+    navCatalog: "Catalogue",
+    navShelf: "Mon étagère",
+    heroTitle: "Catalogue Open Library",
+    heroText: "Cherchez une édition, ouvrez la fiche et enregistrez-la sur votre étagère.",
+    searchLabel: "Titre ou auteur",
+    searchPlaceholder: "Ex. : Mara i Morok, Hoover, Kiyosaki",
+    language: "Langue",
+    langAll: "Tous",
+    langRu: "Russe",
+    langEn: "Anglais",
+    langFr: "Français",
+    langDe: "Allemand",
+    langEs: "Espagnol",
+    yearFrom: "Année de",
+    yearTo: "Année à",
+    yearFromPh: "de",
+    yearToPh: "à",
+    sort: "Tri",
+    sortRelevance: "Pertinence",
+    sortEditions: "Nombre d'éditions",
+    sortRating: "Note",
+    sortNew: "Plus récentes",
+    sortOld: "Plus anciennes",
+    find: "Rechercher",
+    backCatalog: "← Vers le catalogue",
+    shelfTitle: "Mon étagère",
+    shelfText: "Livres enregistrés. Le statut et la liste restent après le rechargement.",
+    shelfSearch: "Recherche sur l'étagère",
+    shelfSearchPh: "Titre ou auteur",
+    status: "Statut",
+    statusAll: "Tous",
+    statusWant: "À lire",
+    statusReading: "En cours",
+    statusDone: "Lu",
+    sortAdded: "Derniers ajoutés",
+    sortTitle: "Par titre",
+    sortYear: "Par année",
+    sortStatus: "Par statut",
+    open: "Ouvrir",
+    onShelf: "Étagère",
+    addShelf: "Ajouter à l'étagère",
+    removeShelf: "Retirer de l'étagère",
+    remove: "Retirer",
+    openOL: "Ouvrir sur Open Library",
+    cardEyebrow: "Fiche d'édition",
+    about: "À propos",
+    noDescription: "Aucune description dans le catalogue.",
+    authorUnknown: "Auteur inconnu",
+    yearUnknown: "année inconnue",
+    editionsLine: "{year} · éditions : {n}",
+    firstPublished: "Première publication : {year}",
+    pages: "Pages : {n}",
+    pagesUnknown: "Nombre de pages inconnu",
+    editionsInCatalog: "Éditions au catalogue : {n}",
+    editionsUnknown: "Nombre d'éditions inconnu",
+    alreadyShelf: "Déjà sur l'étagère : {status}",
+    notOnShelf: "Pas encore sur l'étagère",
+    emptyCatalog: "Aucun livre trouvé",
+    emptyShelf: "L'étagère est vide. Ouvrez le catalogue et appuyez sur « Étagère ».",
+    emptyShelfFilter: "Aucun livre ne correspond à ce filtre.",
+    shown: "Affiché {n} sur {total} · requête : {q}",
+    found: "Éditions trouvées : {n}.",
+    notFound: "Aucun livre trouvé. Modifiez la requête ou les filtres.",
+    loading: "Chargement...",
+    cardOf: "Fiche : {title}.",
+    cardNoDesc: "Fiche ouverte sans description. {err}",
+    added: "Ajouté à l'étagère : {title}.",
+    already: "« {title} » est déjà sur l'étagère.",
+    removed: "Livre retiré de l'étagère.",
+    statusUpdated: "Statut mis à jour : {title}.",
+    searchShort: "Saisissez au moins 2 caractères.",
+    yearFormat: "Indiquez une année à 4 chiffres, de 1000 à 2026.",
+    yearOrder: "L'année « de » ne peut pas être postérieure à l'année « à ».",
+    errNetwork: "Pas de connexion au serveur.",
+    errHttp: "Le serveur a répondu avec le code {code}",
+    errSearch: "La recherche a échoué. {err} Réessayez.",
+    errShelf: "Impossible d'enregistrer l'étagère. Elle est sur la page, mais disparaîtra au rechargement.",
+    shelfCorrupt: "Données de l'étagère endommagées. Liste réinitialisée.",
+    featured: "sélection",
+    fiction: "fiction",
+    extraArdenAbout:
+      "Fantasy romantique de Sophie Henri. Ce titre n'est pas encore dans Open Library, il est donc dans la sélection de l'application.",
+  },
+  de: {
+    title: "Bibliothek",
+    eyebrow: "Client-Anwendung",
+    navCatalog: "Katalog",
+    navShelf: "Mein Regal",
+    heroTitle: "Open-Library-Katalog",
+    heroText: "Suchen Sie eine Ausgabe, öffnen Sie die Karte und speichern Sie sie im Regal.",
+    searchLabel: "Titel oder Autor",
+    searchPlaceholder: "z. B. Mara i Morok, Hoover, Kiyosaki",
+    language: "Sprache",
+    langAll: "Alle",
+    langRu: "Russisch",
+    langEn: "Englisch",
+    langFr: "Französisch",
+    langDe: "Deutsch",
+    langEs: "Spanisch",
+    yearFrom: "Jahr von",
+    yearTo: "Jahr bis",
+    yearFromPh: "von",
+    yearToPh: "bis",
+    sort: "Sortierung",
+    sortRelevance: "Relevanz",
+    sortEditions: "Nach Ausgaben",
+    sortRating: "Bewertung",
+    sortNew: "Neueste zuerst",
+    sortOld: "Älteste zuerst",
+    find: "Suchen",
+    backCatalog: "← Zum Katalog",
+    shelfTitle: "Mein Regal",
+    shelfText: "Gespeicherte Bücher. Status und Liste bleiben nach dem Neuladen.",
+    shelfSearch: "Im Regal suchen",
+    shelfSearchPh: "Titel oder Autor",
+    status: "Status",
+    statusAll: "Alle",
+    statusWant: "Möchte lesen",
+    statusReading: "Lese gerade",
+    statusDone: "Gelesen",
+    sortAdded: "Zuletzt gespeichert",
+    sortTitle: "Nach Titel",
+    sortYear: "Nach Jahr",
+    sortStatus: "Nach Status",
+    open: "Öffnen",
+    onShelf: "Ins Regal",
+    addShelf: "Ins Regal legen",
+    removeShelf: "Aus dem Regal",
+    remove: "Entfernen",
+    openOL: "Auf Open Library öffnen",
+    cardEyebrow: "Ausgabenkarte",
+    about: "Über das Buch",
+    noDescription: "Keine Beschreibung im Katalog.",
+    authorUnknown: "Autor unbekannt",
+    yearUnknown: "Jahr unbekannt",
+    editionsLine: "{year} · Ausgaben: {n}",
+    firstPublished: "Erstveröffentlichung: {year}",
+    pages: "Seiten: {n}",
+    pagesUnknown: "Seitenzahl unbekannt",
+    editionsInCatalog: "Ausgaben im Katalog: {n}",
+    editionsUnknown: "Anzahl der Ausgaben unbekannt",
+    alreadyShelf: "Bereits im Regal: {status}",
+    notOnShelf: "Noch nicht im Regal",
+    emptyCatalog: "Keine Bücher gefunden",
+    emptyShelf: "Das Regal ist leer. Öffnen Sie den Katalog und tippen Sie auf „Ins Regal“.",
+    emptyShelfFilter: "Keine Bücher passen zu diesem Filter.",
+    shown: "Gezeigt {n} von {total} · Anfrage: {q}",
+    found: "Gefundene Ausgaben: {n}.",
+    notFound: "Keine Bücher gefunden. Ändern Sie Anfrage oder Filter.",
+    loading: "Laden...",
+    cardOf: "Karte: {title}.",
+    cardNoDesc: "Karte ohne Beschreibung geöffnet. {err}",
+    added: "Ins Regal gelegt: {title}.",
+    already: "„{title}“ ist schon im Regal.",
+    removed: "Buch aus dem Regal entfernt.",
+    statusUpdated: "Status aktualisiert: {title}.",
+    searchShort: "Mindestens 2 Zeichen eingeben.",
+    yearFormat: "Jahr vierstellig angeben, von 1000 bis 2026.",
+    yearOrder: "Das Jahr „von“ darf nicht nach dem Jahr „bis“ liegen.",
+    errNetwork: "Keine Verbindung zum Server.",
+    errHttp: "Server antwortete mit Code {code}",
+    errSearch: "Suche fehlgeschlagen. {err} Bitte erneut versuchen.",
+    errShelf: "Regal konnte nicht gespeichert werden. Es ist auf der Seite, verschwindet aber nach dem Neuladen.",
+    shelfCorrupt: "Regaldaten beschädigt. Liste zurückgesetzt.",
+    featured: "Auswahl",
+    fiction: "Belletristik",
+    extraArdenAbout:
+      "Romantasy von Sophie Henri. Dieser Titel ist noch nicht in Open Library, daher steht er in der App-Auswahl.",
+  },
+  es: {
+    title: "Biblioteca",
+    eyebrow: "Aplicación cliente",
+    navCatalog: "Catálogo",
+    navShelf: "Mi estante",
+    heroTitle: "Catálogo de Open Library",
+    heroText: "Busca una edición, abre la ficha y guárdala en tu estante.",
+    searchLabel: "Título o autor",
+    searchPlaceholder: "Ej.: Mara i Morok, Hoover, Kiyosaki",
+    language: "Idioma",
+    langAll: "Todos",
+    langRu: "Ruso",
+    langEn: "Inglés",
+    langFr: "Francés",
+    langDe: "Alemán",
+    langEs: "Español",
+    yearFrom: "Año desde",
+    yearTo: "Año hasta",
+    yearFromPh: "desde",
+    yearToPh: "hasta",
+    sort: "Orden",
+    sortRelevance: "Relevancia",
+    sortEditions: "Por ediciones",
+    sortRating: "Valoración",
+    sortNew: "Más recientes",
+    sortOld: "Más antiguos",
+    find: "Buscar",
+    backCatalog: "← Al catálogo",
+    shelfTitle: "Mi estante",
+    shelfText: "Libros guardados. El estado y la lista se conservan al recargar.",
+    shelfSearch: "Buscar en el estante",
+    shelfSearchPh: "Título o autor",
+    status: "Estado",
+    statusAll: "Todos",
+    statusWant: "Quiero leer",
+    statusReading: "Leyendo",
+    statusDone: "Leído",
+    sortAdded: "Últimos guardados",
+    sortTitle: "Por título",
+    sortYear: "Por año",
+    sortStatus: "Por estado",
+    open: "Abrir",
+    onShelf: "Al estante",
+    addShelf: "Añadir al estante",
+    removeShelf: "Quitar del estante",
+    remove: "Quitar",
+    openOL: "Abrir en Open Library",
+    cardEyebrow: "Ficha de edición",
+    about: "Sobre el libro",
+    noDescription: "No hay descripción en el catálogo.",
+    authorUnknown: "Autor desconocido",
+    yearUnknown: "año desconocido",
+    editionsLine: "{year} · ediciones: {n}",
+    firstPublished: "Primera publicación: {year}",
+    pages: "Páginas: {n}",
+    pagesUnknown: "Número de páginas desconocido",
+    editionsInCatalog: "Ediciones en el catálogo: {n}",
+    editionsUnknown: "Número de ediciones desconocido",
+    alreadyShelf: "Ya en el estante: {status}",
+    notOnShelf: "Aún no está en el estante",
+    emptyCatalog: "No se encontraron libros",
+    emptyShelf: "El estante está vacío. Abre el catálogo y pulsa «Al estante».",
+    emptyShelfFilter: "Ningún libro coincide con este filtro.",
+    shown: "Mostrados {n} de {total} · consulta: {q}",
+    found: "Ediciones encontradas: {n}.",
+    notFound: "No se encontraron libros. Cambia la consulta o los filtros.",
+    loading: "Cargando...",
+    cardOf: "Ficha: {title}.",
+    cardNoDesc: "Ficha abierta sin descripción. {err}",
+    added: "Añadido al estante: {title}.",
+    already: "«{title}» ya está en el estante.",
+    removed: "Libro quitado del estante.",
+    statusUpdated: "Estado actualizado: {title}.",
+    searchShort: "Introduce al menos 2 caracteres.",
+    yearFormat: "Indica un año de 4 cifras, de 1000 a 2026.",
+    yearOrder: "El año «desde» no puede ser posterior al año «hasta».",
+    errNetwork: "Sin conexión con el servidor.",
+    errHttp: "El servidor respondió con el código {code}",
+    errSearch: "La búsqueda falló. {err} Inténtalo de nuevo.",
+    errShelf: "No se pudo guardar el estante. Está en la página, pero desaparecerá al recargar.",
+    shelfCorrupt: "Datos del estante dañados. Lista reiniciada.",
+    featured: "selección",
+    fiction: "ficción",
+    extraArdenAbout:
+      "Fantasía romántica de Sophie Henri. Este título aún no está en Open Library, por eso está en la selección de la aplicación.",
   },
 };
 
@@ -363,6 +620,218 @@ const BOOK_NAMES = [
   },
 ];
 
+const BOOK_I18N = {
+  "Mara i Morok": {
+    fr: "Mara i Morok",
+    de: "Mara i Morok",
+    es: "Mara i Morok",
+    frAbout: "Fantasy de Liya Arden. Mara se retrouve liée à Morok, et le monde habituel n'est plus sûr.",
+    deAbout: "Fantasy von Liya Arden. Mara wird mit Morok verbunden, und die gewohnte Welt ist nicht mehr sicher.",
+    esAbout: "Fantasía de Liya Arden. Mara queda unida a Morok, y el mundo de siempre deja de ser seguro.",
+  },
+  "Mara i Morok. Osobennaia Ten": {
+    fr: "Mara i Morok. L'ombre particulière",
+    de: "Mara i Morok. Der besondere Schatten",
+    es: "Mara i Morok. La sombra especial",
+    frAbout: "La suite de Mara et Morok : le passé ne lâche pas, et le prix du pouvoir augmente.",
+    deAbout: "Fortsetzung von Mara und Morok: die Vergangenheit lässt nicht locker, und der Preis der Macht steigt.",
+    esAbout: "Continuación de Mara y Morok: el pasado no suelta, y el precio del poder sube.",
+  },
+  "It Ends With Us": {
+    fr: "Jamais plus",
+    de: "Nur noch ein einziges Mal",
+    es: "Romper el círculo",
+    frAbout: "Roman de Colleen Hoover sur Lily Bloom et une relation dont il est très difficile de sortir, même quand l'amour fait mal.",
+    deAbout: "Roman von Colleen Hoover über Lily Bloom und eine Beziehung, aus der man kaum herauskommt, selbst wenn die Liebe wehtut.",
+    esAbout: "Novela de Colleen Hoover sobre Lily Bloom y una relación de la que es muy difícil salir, aunque el amor haga daño.",
+  },
+  "It Ends with Us": {
+    fr: "Jamais plus",
+    de: "Nur noch ein einziges Mal",
+    es: "Romper el círculo",
+    frAbout: "Roman de Colleen Hoover sur Lily Bloom et une relation dont il est très difficile de sortir, même quand l'amour fait mal.",
+    deAbout: "Roman von Colleen Hoover über Lily Bloom und eine Beziehung, aus der man kaum herauskommt, selbst wenn die Liebe wehtut.",
+    esAbout: "Novela de Colleen Hoover sobre Lily Bloom y una relación de la que es muy difícil salir, aunque el amor haga daño.",
+  },
+  "Rich Dad, Poor Dad": {
+    fr: "Père riche, père pauvre",
+    de: "Reicher Vater, armer Vater",
+    es: "Padre rico, padre pobre",
+    frAbout: "Robert Kiyosaki compare les habitudes du « père pauvre » et du « père riche » et explique comment les gens pensent l'argent.",
+    deAbout: "Robert Kiyosaki vergleicht die Gewohnheiten des «armen Vaters» und des «reichen Vaters» und erklärt, wie Menschen über Geld denken.",
+    esAbout: "Robert Kiyosaki compara los hábitos del «papá pobre» y del «papá rico» y explica cómo la gente piensa el dinero.",
+  },
+  "Rich Dad Poor Dad": {
+    fr: "Père riche, père pauvre",
+    de: "Reicher Vater, armer Vater",
+    es: "Padre rico, padre pobre",
+    frAbout: "Robert Kiyosaki compare les habitudes du « père pauvre » et du « père riche » et explique comment les gens pensent l'argent.",
+    deAbout: "Robert Kiyosaki vergleicht die Gewohnheiten des «armen Vaters» und des «reichen Vaters» und erklärt, wie Menschen über Geld denken.",
+    esAbout: "Robert Kiyosaki compara los hábitos del «papá pobre» y del «papá rico» y explica cómo la gente piensa el dinero.",
+  },
+  "The Body Keeps the Score": {
+    fr: "Le corps n'oublie rien",
+    de: "Verkörperter Schrecken",
+    es: "El cuerpo lleva la cuenta",
+    frAbout: "Le psychiatre Bessel van der Kolk sur le trauma : comment il reste dans le corps et le cerveau, et quelles pistes aident à se rétablir.",
+    deAbout: "Der Psychiater Bessel van der Kolk über Trauma: wie es in Körper und Gehirn bleibt und welche Wege beim Heilen helfen.",
+    esAbout: "El psiquiatra Bessel van der Kolk sobre el trauma: cómo permanece en el cuerpo y el cerebro, y qué caminos ayudan a recuperarse.",
+  },
+  "Pride and Prejudice": {
+    fr: "Orgueil et Préjugés",
+    de: "Stolz und Vorurteil",
+    es: "Orgullo y prejuicio",
+    frAbout: "Roman de Jane Austen. Elizabeth Bennet se heurte à l'orgueil de M. Darcy. Ils se jugent trop vite, puis les préjugés s'effacent.",
+    deAbout: "Roman von Jane Austen. Elizabeth Bennet trifft auf den stolzen Mr. Darcy. Zuerst urteilen sie voreilig, dann weichen die Vorurteile.",
+    esAbout: "Novela de Jane Austen. Elizabeth Bennet se enfrenta al orgullo del señor Darcy. Al principio se juzgan demasiado rápido, luego ceden los prejuicios.",
+  },
+  "The Games of Kings. Princess Arden": {
+    fr: "Les jeux des rois. Princesse Arden",
+    de: "Die Spiele der Könige. Prinzessin Arden",
+    es: "Juegos de reyes. Princesa Arden",
+    frAbout: "Fantasy romantique de Sophie Henri. La princesse Arden est prise entre le devoir de la cour, les intrigues et son propre choix.",
+    deAbout: "Romantasy von Sophie Henri. Prinzessin Arden steht zwischen Hofpflicht, Intrigen und ihrer eigenen Wahl.",
+    esAbout: "Fantasía romántica de Sophie Henri. La princesa Arden queda entre el deber de la corte, las intrigas y su propia elección.",
+  },
+  "Atomic Habits": {
+    fr: "Un rien peut tout changer",
+    de: "Die 1%-Methode",
+    es: "Hábitos atómicos",
+    frAbout: "James Clear sur les toutes petites habitudes qui, peu à peu, deviennent de grands changements.",
+    deAbout: "James Clear über kleine Gewohnheiten, die sich nach und nach zu großen Veränderungen addieren.",
+    esAbout: "James Clear sobre hábitos pequeños que, poco a poco, se convierten en grandes cambios.",
+  },
+  "The Hunger Games": {
+    fr: "Hunger Games",
+    de: "Die Tribute von Panem",
+    es: "Los juegos del hambre",
+    frAbout: "Katniss Everdeen entre dans les Hunger Games pour sauver sa sœur et défie le Capitole.",
+    deAbout: "Katniss Everdeen geht in die Hungerspiele, um ihre Schwester zu retten, und stellt das Kapitol in Frage.",
+    esAbout: "Katniss Everdeen entra en los Juegos del Hambre para salvar a su hermana y desafía al Capitolio.",
+  },
+  Twilight: {
+    fr: "Fascination",
+    de: "Bis(s) zum Morgengrauen",
+    es: "Crepúsculo",
+    frAbout: "Bella Swan s'installe à Forks et tombe amoureuse du vampire Edward Cullen.",
+    deAbout: "Bella Swan zieht nach Forks und verliebt sich in den Vampir Edward Cullen.",
+    esAbout: "Bella Swan se muda a Forks y se enamora del vampiro Edward Cullen.",
+  },
+  "Fourth Wing": {
+    fr: "Fourth Wing",
+    de: "Fourth Wing",
+    es: "Alas de sangre",
+    frAbout: "Violet entre dans un collège militaire de cavaliers de dragons, où survivre compte plus qu'étudier.",
+    deAbout: "Violet kommt an eine Militärakademie für Drachenreiter, wo Überleben wichtiger ist als Lernen.",
+    esAbout: "Violet entra en un colegio militar de jinetes de dragón, donde sobrevivir importa más que estudiar.",
+  },
+  "A Court of Thorns and Roses": {
+    fr: "Un palais d'épines et de roses",
+    de: "Das Reich der sieben Höfe",
+    es: "Una corte de rosas y espinas",
+    frAbout: "Feyre arrive dans le monde des fae et conclut un pacte dangereux dont dépend son destin.",
+    deAbout: "Feyre gerät in die Welt der Fae und schließt einen gefährlichen Pakt, von dem ihr Schicksal abhängt.",
+    esAbout: "Feyre llega al mundo de los fae y cierra un pacto peligroso del que depende su destino.",
+  },
+  "The Midnight Library": {
+    fr: "La Bibliothèque de minuit",
+    de: "Die Mitternachtsbibliothek",
+    es: "La biblioteca de medianoche",
+    frAbout: "Nora arrive dans une bibliothèque entre la vie et la mort et essaie d'autres versions de sa destinée.",
+    deAbout: "Nora kommt in eine Bibliothek zwischen Leben und Tod und probiert andere Versionen ihres Schicksals.",
+    esAbout: "Nora llega a una biblioteca entre la vida y la muerte y prueba otras versiones de su destino.",
+  },
+  "Normal People": {
+    fr: "Normal People",
+    de: "Normale Menschen",
+    es: "Gente normal",
+    frAbout: "L'histoire de Connell et Marianne : ils se rapprochent, s'éloignent, puis se cherchent encore.",
+    deAbout: "Die Geschichte von Connell und Marianne: sie kommen sich nah, entfernen sich und suchen einander wieder.",
+    esAbout: "La historia de Connell y Marianne: se acercan, se alejan y vuelven a buscarse.",
+  },
+  "Project Hail Mary": {
+    fr: "Projet Hail Mary",
+    de: "Der Astronaut",
+    es: "Proyecto Hail Mary",
+    frAbout: "L'astronaute Ryland Grace se réveille dans une mission en solitaire dont dépend la Terre.",
+    deAbout: "Astronaut Ryland Grace wacht in einer Solo-Mission auf, von der die Erde abhängt.",
+    esAbout: "El astronauta Ryland Grace despierta en una misión en solitario de la que depende la Tierra.",
+  },
+  "The Seven Husbands of Evelyn Hugo": {
+    fr: "Les sept maris d'Evelyn Hugo",
+    de: "Die sieben Ehemänner der Evelyn Hugo",
+    es: "Los siete maridos de Evelyn Hugo",
+    frAbout: "Une vieille star d'Hollywood raconte à une journaliste la vérité sur la gloire, l'amour et sept mariages.",
+    deAbout: "Ein alter Hollywoodstar erzählt einer Journalistin die Wahrheit über Ruhm, Liebe und sieben Ehen.",
+    esAbout: "Una vieja estrella de Hollywood cuenta a una periodista la verdad sobre la fama, el amor y siete matrimonios.",
+  },
+  "Where the Crawdads Sing": {
+    fr: "Là où chantent les écrevisses",
+    de: "Der Gesang der Flusskrebse",
+    es: "La chica salvaje",
+    frAbout: "Kya grandit seule dans les marais de Caroline du Nord, et sa vie croise une enquête pour meurtre.",
+    deAbout: "Kya wächst allein in den Sümpfen North Carolinas auf, und ihr Leben kreuzt eine Mordermittlung.",
+    esAbout: "Kya crece sola en los pantanos de Carolina del Norte, y su vida se cruza con una investigación por asesinato.",
+  },
+  "Ugly Love": {
+    fr: "Ugly Love",
+    de: "Ugly Love",
+    es: "Ugly Love",
+    frAbout: "Tate et Miles conviennent d'une relation sans sentiments — et cet accord casse très vite.",
+    deAbout: "Tate und Miles vereinbaren eine Beziehung ohne Gefühle — und die Abmachung bricht schnell.",
+    esAbout: "Tate y Miles pactan una relación sin sentimientos, y el acuerdo se rompe muy pronto.",
+  },
+  Verity: {
+    fr: "Verity",
+    de: "Verity",
+    es: "Verity",
+    frAbout: "La romancière Lowen termine les livres d'une autre auteure et trouve un manuscrit qu'il valait mieux ne pas lire.",
+    deAbout: "Die Schriftstellerin Lowen schreibt fremde Bücher zu Ende und findet ein Manuskript, das sie besser nicht gelesen hätte.",
+    esAbout: "La escritora Lowen termina los libros de otra autora y encuentra un manuscrito que más valía no leer.",
+  },
+  1984: {
+    fr: "1984",
+    de: "1984",
+    es: "1984",
+    frAbout: "Roman d'Orwell sur le contrôle total : Winston Smith tente de penser librement dans le monde de Big Brother.",
+    deAbout: "Orwells Roman über totale Kontrolle: Winston Smith versucht, im Reich von Big Brother frei zu denken.",
+    esAbout: "Novela de Orwell sobre el control total: Winston Smith intenta pensar en libertad en el mundo del Gran Hermano.",
+  },
+  Dune: {
+    fr: "Dune",
+    de: "Der Wüstenplanet",
+    es: "Dune",
+    frAbout: "Paul Atréides arrive sur la planète désertique Arrakis, où l'épice, le pouvoir et la survie sont liés.",
+    deAbout: "Paul Atreides gerät auf den Wüstenplaneten Arrakis, wo Gewürz, Macht und Überleben zusammenhängen.",
+    esAbout: "Paul Atreides llega al planeta desierto Arrakis, donde la especia, el poder y la supervivencia van juntos.",
+  },
+  "Harry Potter": {
+    fr: "Harry Potter",
+    de: "Harry Potter",
+    es: "Harry Potter",
+    frAbout: "L'élève sorcier Harry Potter entre à Poudlard et découvre que son destin est lié à Voldemort.",
+    deAbout: "Der Zauberschüler Harry Potter kommt nach Hogwarts und erfährt, dass sein Schicksal mit Voldemort verbunden ist.",
+    esAbout: "El joven mago Harry Potter llega a Hogwarts y descubre que su destino está unido a Voldemort.",
+  },
+  "Это заканчивается нами": {
+    fr: "Jamais plus",
+    de: "Nur noch ein einziges Mal",
+    es: "Romper el círculo",
+    frAbout: "Roman de Colleen Hoover sur Lily Bloom et une relation dont il est très difficile de sortir, même quand l'amour fait mal.",
+    deAbout: "Roman von Colleen Hoover über Lily Bloom und eine Beziehung, aus der man kaum herauskommt, selbst wenn die Liebe wehtut.",
+    esAbout: "Novela de Colleen Hoover sobre Lily Bloom y una relación de la que es muy difícil salir, aunque el amor haga daño.",
+  },
+};
+
+BOOK_NAMES.forEach((item) => {
+  const extra = BOOK_I18N[item.en];
+  if (extra) {
+    Object.keys(extra).forEach((key) => {
+      item[key] = extra[key];
+    });
+  }
+});
+
 const BOOK_BY_ID = new Map();
 const BOOK_BY_TITLE = new Map();
 
@@ -370,6 +839,8 @@ function normTitle(value) {
   return String(value || "")
     .toLowerCase()
     .replace(/ё/g, "е")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9а-я]+/gi, " ")
     .trim();
 }
@@ -378,8 +849,11 @@ BOOK_NAMES.forEach((item) => {
   (item.ids || []).forEach((id) => {
     BOOK_BY_ID.set(id, item);
   });
-  BOOK_BY_TITLE.set(normTitle(item.en), item);
-  BOOK_BY_TITLE.set(normTitle(item.ru), item);
+  ["en", "ru", "fr", "de", "es"].forEach((key) => {
+    if (item[key]) {
+      BOOK_BY_TITLE.set(normTitle(item[key]), item);
+    }
+  });
 });
 
 function lookupBook(book) {
@@ -395,14 +869,39 @@ function lookupBook(book) {
 let locale = "ru";
 let catalogLang = "";
 
+const UI_LOCALE = {
+  rus: "ru",
+  eng: "en",
+  fra: "fr",
+  ger: "de",
+  spa: "es",
+};
+
+const TITLE_KEY = {
+  ru: "ru",
+  en: "en",
+  fr: "fr",
+  de: "de",
+  es: "es",
+};
+
+const ABOUT_KEY = {
+  ru: "ruAbout",
+  fr: "frAbout",
+  de: "deAbout",
+  es: "esAbout",
+};
+
 export function uiLocale(languageFilter) {
-  return languageFilter === "eng" ? "en" : "ru";
+  return UI_LOCALE[languageFilter] || "ru";
 }
 
 export function setLocale(languageFilter) {
   catalogLang = languageFilter || "";
   locale = uiLocale(languageFilter);
-  document.documentElement.lang = locale === "en" ? "en" : "ru";
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = locale;
+  }
   return locale;
 }
 
@@ -412,19 +911,29 @@ export function currentLocale() {
 
 export function displayTitle(book) {
   const hit = lookupBook(book);
-  if (locale === "en") {
-    return (hit && hit.en) || book.title;
+  if (!hit) {
+    return book.title;
   }
-  return (hit && hit.ru) || book.title;
+  const key = TITLE_KEY[locale] || "ru";
+  if (hit[key]) {
+    return hit[key];
+  }
+  if (locale === "ru") {
+    return hit.ru || book.title;
+  }
+  return hit.en || book.title;
 }
 
 export function displayAuthor(book) {
   const hit = lookupBook(book);
   const fallback = book.authors || "";
-  if (locale === "en") {
-    return (hit && hit.authorEn) || fallback;
+  if (!hit) {
+    return fallback;
   }
-  return (hit && hit.authorRu) || fallback;
+  if (locale === "ru") {
+    return hit.authorRu || fallback;
+  }
+  return hit.authorEn || fallback;
 }
 
 function hasCyrillic(text) {
@@ -435,31 +944,29 @@ export function titleIsRussian(book) {
   return hasCyrillic(displayTitle(book));
 }
 
-function wantsRussianAbout(book) {
-  const hit = lookupBook(book);
-  const title = displayTitle(book);
-  return hasCyrillic(title) || (locale !== "en" && hit && title === hit.ru);
-}
-
 export function displayDescription(book) {
   const hit = lookupBook(book);
   const raw = String(book.description || "").trim();
-  if (wantsRussianAbout(book)) {
-    if (hit && hit.ruAbout) {
-      return hit.ruAbout;
+  if (locale === "en") {
+    return raw;
+  }
+  if (hit) {
+    const aboutKey = ABOUT_KEY[locale];
+    if (aboutKey && hit[aboutKey]) {
+      return hit[aboutKey];
     }
-    if (hasCyrillic(raw)) {
+    if (locale === "ru" && hasCyrillic(raw)) {
       return raw;
     }
+    return "";
+  }
+  if (locale === "ru" && !hasCyrillic(raw)) {
     return "";
   }
   return raw;
 }
 
-export function emptyDescription(book) {
-  if (wantsRussianAbout(book)) {
-    return "Описание на русском в каталоге не найдено.";
-  }
+export function emptyDescription() {
   return t("noDescription");
 }
 

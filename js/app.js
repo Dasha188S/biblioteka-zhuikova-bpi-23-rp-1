@@ -3,9 +3,9 @@
   Поиск книг, карточка издания и личная полка в localStorage.
 */
 
-import { loadWork, searchBooks } from "./api.js?v=12";
-import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=12";
-import { applyStatic, currentLocale, displayTitle, setLocale, t } from "./i18n.js?v=12";
+import { loadWork, searchBooks } from "./api.js?v=13";
+import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=13";
+import { applyStatic, currentLocale, displayAuthor, displayTitle, setLocale, t } from "./i18n.js?v=13";
 import {
   renderCatalog,
   renderChips,
@@ -13,20 +13,20 @@ import {
   renderShelf,
   setShelfCount,
   showMessage,
-} from "./ui.js?v=12";
+} from "./ui.js?v=13";
 
 const FEATURED_QUERY = "subject:fiction";
 const CHIPS = [
-  { ru: "Достоевский", en: "Dostoevsky", query: "Dostoevsky" },
-  { ru: "Гарри Поттер", en: "Harry Potter", query: "Harry Potter" },
-  { ru: "Мара и Морок", en: "Mara i Morok", query: "Mara i Morok" },
-  { ru: "Остин", en: "Austen", query: "Pride and Prejudice" },
-  { ru: "Тело помнит всё", en: "The Body Keeps the Score", query: "The Body Keeps the Score" },
-  { ru: "Ардена", en: "Arden", query: "Принцесса Ардена" },
-  { ru: "Хоовер", en: "Hoover", query: "Colleen Hoover" },
-  { ru: "Кийосаки", en: "Kiyosaki", query: "Rich Dad Poor Dad" },
-  { ru: "Голодные игры", en: "Hunger Games", query: "The Hunger Games" },
-  { ru: "Сумерки", en: "Twilight", query: "Twilight Meyer" },
+  { ru: "Достоевский", en: "Dostoevsky", fr: "Dostoïevski", de: "Dostojewski", es: "Dostoievski", query: "Dostoevsky" },
+  { ru: "Гарри Поттер", en: "Harry Potter", fr: "Harry Potter", de: "Harry Potter", es: "Harry Potter", query: "Harry Potter" },
+  { ru: "Мара и Морок", en: "Mara i Morok", fr: "Mara i Morok", de: "Mara i Morok", es: "Mara i Morok", query: "Mara i Morok" },
+  { ru: "Остин", en: "Austen", fr: "Austen", de: "Austen", es: "Austen", query: "Pride and Prejudice" },
+  { ru: "Тело помнит всё", en: "The Body Keeps the Score", fr: "Le corps n'oublie rien", de: "Verkörperter Schrecken", es: "El cuerpo lleva la cuenta", query: "The Body Keeps the Score" },
+  { ru: "Ардена", en: "Arden", fr: "Arden", de: "Arden", es: "Arden", query: "Принцесса Ардена" },
+  { ru: "Хоовер", en: "Hoover", fr: "Hoover", de: "Hoover", es: "Hoover", query: "Colleen Hoover" },
+  { ru: "Кийосаки", en: "Kiyosaki", fr: "Kiyosaki", de: "Kiyosaki", es: "Kiyosaki", query: "Rich Dad Poor Dad" },
+  { ru: "Голодные игры", en: "Hunger Games", fr: "Hunger Games", de: "Tribute von Panem", es: "Juegos del hambre", query: "The Hunger Games" },
+  { ru: "Сумерки", en: "Twilight", fr: "Fascination", de: "Bis(s) zum Morgengrauen", es: "Crepúsculo", query: "Twilight Meyer" },
 ];
 
 const messages = document.querySelector("#messages");
@@ -73,7 +73,7 @@ function chipsForUi() {
   const lang = currentLocale();
   return CHIPS.map((chip) => ({
     query: chip.query,
-    label: lang === "en" ? chip.en : chip.ru,
+    label: chip[lang] || chip.ru,
   }));
 }
 
@@ -133,7 +133,7 @@ function visibleShelf() {
   const query = shelfSearch.value.trim().toLowerCase();
   const status = shelfStatus.value;
   const items = shelf.filter((book) => {
-    const text = (book.title + " " + book.authors).toLowerCase();
+    const text = (displayTitle(book) + " " + displayAuthor(book)).toLowerCase();
     const byQuery = query.length === 0 || text.includes(query);
     const byStatus = status === "" || book.status === status;
     return byQuery && byStatus;
@@ -141,7 +141,7 @@ function visibleShelf() {
   items.sort((left, right) => {
     const mode = shelfSort.value;
     if (mode === "title") {
-      return left.title.localeCompare(right.title, currentLocale() === "en" ? "en" : "ru");
+      return displayTitle(left).localeCompare(displayTitle(right), currentLocale());
     }
     if (mode === "year") {
       return (right.year || 0) - (left.year || 0);
