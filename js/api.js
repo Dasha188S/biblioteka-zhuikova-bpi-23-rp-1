@@ -29,6 +29,36 @@ const RU_QUERY = {
   "stephen king": "стив\u0435н кинг",
 };
 
+const QUERY_ALIASES = {
+  "мара и морок": "Mara i Morok",
+  мара: "Mara i Morok",
+  "твое сердце будет разбито": "It Ends With Us",
+  "твоё сердце будет разбито": "It Ends With Us",
+  "это заканчивается нами": "It Ends With Us",
+  "богатый папа бедный папа": "Rich Dad Poor Dad",
+  "богатый папа": "Rich Dad Poor Dad",
+};
+
+const CONTEMPORARY_QUERIES = [
+  "Mara i Morok",
+  "It Ends With Us Colleen Hoover",
+  "Rich Dad Poor Dad Kiyosaki",
+  "Atomic Habits James Clear",
+  "The Hunger Games Suzanne Collins",
+  "Twilight Stephenie Meyer",
+  "Fourth Wing Rebecca Yarros",
+  "A Court of Thorns and Roses",
+  "The Midnight Library Matt Haig",
+  "Normal People Sally Rooney",
+  "Project Hail Mary Andy Weir",
+  "The Seven Husbands of Evelyn Hugo",
+  "Where the Crawdads Sing",
+  "Ugly Love Colleen Hoover",
+  "Verity Colleen Hoover",
+  "1984 George Orwell",
+  "Dune Frank Herbert",
+];
+
 const HIDDEN_WORKS = ["/works/OL965042W"];
 const HIDDEN_TITLES = ["истребитель закона"];
 
@@ -134,10 +164,13 @@ function descriptionOf(work) {
 }
 
 function localizeQuery(query, language) {
+  const key = query.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(QUERY_ALIASES, key)) {
+    return QUERY_ALIASES[key];
+  }
   if (language !== "rus") {
     return query;
   }
-  const key = query.trim().toLowerCase();
   if (Object.prototype.hasOwnProperty.call(RU_QUERY, key)) {
     return RU_QUERY[key];
   }
@@ -242,9 +275,31 @@ async function searchEditions(query, language) {
     .filter((book) => book.id.indexOf("/works/") === 0);
 }
 
+async function loadContemporary(filters) {
+  const yearFilters = {
+    language: "",
+    yearFrom: filters.yearFrom,
+    yearTo: filters.yearTo,
+    sort: "",
+  };
+  const packs = await Promise.all(
+    CONTEMPORARY_QUERIES.map((title) => searchWorks(title, yearFilters, 3))
+  );
+  const picked = [];
+  packs.forEach((pack) => {
+    const withCover = pack.books.find((book) => book.coverId);
+    const book = withCover || pack.books[0];
+    if (book) {
+      picked.push(book);
+    }
+  });
+  return uniqueBooks(picked).filter((book) => inYearRange(book, filters));
+}
+
 export async function searchBooks(query, filters) {
   const language = filters.language;
   const q = localizeQuery(query, language);
+  const featured = q === "subject:fiction" || q === RU_FEATURED;
   const works = await searchWorks(q, filters, 100);
   let books = uniqueBooks(
     works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters))
@@ -265,6 +320,11 @@ export async function searchBooks(query, filters) {
       }
       return (right.coverId ? 1 : 0) - (left.coverId ? 1 : 0);
     });
+  }
+
+  if (featured) {
+    const modern = await loadContemporary(filters);
+    books = uniqueBooks(modern.concat(books));
   }
 
   return {

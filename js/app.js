@@ -17,10 +17,12 @@ import {
 const FEATURED_QUERY = "subject:fiction";
 const CHIPS = [
   { label: "Достоевский", query: "Dostoevsky" },
-  { label: "Толстой", query: "Tolstoy" },
   { label: "Гарри Поттер", query: "Harry Potter" },
-  { label: "Остин", query: "Jane Austen" },
-  { label: "Стивен Кинг", query: "Stephen King" },
+  { label: "Мара и Морок", query: "Mara i Morok" },
+  { label: "Хоовер", query: "Colleen Hoover" },
+  { label: "Кийосаки", query: "Rich Dad Poor Dad" },
+  { label: "Голодные игры", query: "The Hunger Games" },
+  { label: "Сумерки", query: "Twilight Meyer" },
 ];
 
 const messages = document.querySelector("#messages");
