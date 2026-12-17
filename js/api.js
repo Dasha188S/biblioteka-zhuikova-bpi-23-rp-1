@@ -34,9 +34,59 @@ const QUERY_ALIASES = {
   "это заканчивается нами": "It Ends With Us",
   "богатый папа бедный папа": "Rich Dad Poor Dad",
   "богатый папа": "Rich Dad Poor Dad",
+  "тело помнит все": "The Body Keeps the Score",
+  "тело помнит всё": "The Body Keeps the Score",
+  "ван дер колк": "The Body Keeps the Score",
+  "гордость и предубеждение": "Pride and Prejudice",
+  остин: "Pride and Prejudice",
+  остен: "Pride and Prejudice",
 };
 
+const EXTRA_BOOKS = [
+  {
+    id: "/works/OL18147687W",
+    title: "Тело помнит всё",
+    authors: "Бессел ван дер Колк",
+    year: 2014,
+    coverId: 8315367,
+    pages: 464,
+    editions: 1,
+    languages: ["eng"],
+    subjects: ["психология"],
+    searchKeys: ["тело помнит все", "тело помнит всё", "ван дер колк"],
+  },
+  {
+    id: "/works/OL66554W",
+    title: "Гордость и предубеждение",
+    authors: "Джейн Остин",
+    year: 1813,
+    coverId: 14348537,
+    pages: null,
+    editions: 1,
+    languages: ["eng"],
+    subjects: ["роман"],
+    searchKeys: ["гордость и предубеждение", "остин", "остен"],
+  },
+  {
+    id: "/works/local-princess-ardena",
+    title: "Игры королей. Принцесса Ардена",
+    authors: "Софи Анри",
+    year: 2026,
+    coverId: null,
+    pages: 672,
+    editions: 1,
+    languages: ["rus"],
+    subjects: ["фэнтези", "любовный роман"],
+    description:
+      "Романтическое фэнтези Софи Анри. В Open Library этой книги пока нет, поэтому карточка добавлена в подборку приложения.",
+    local: true,
+    searchKeys: ["принцесса ардена", "игры королей", "софи анри", "ардена"],
+  },
+];
+
 const CONTEMPORARY_QUERIES = [
+  "The Body Keeps the Score Bessel van der Kolk",
+  "Pride and Prejudice Jane Austen",
   "Mara i Morok",
   "It Ends With Us Colleen Hoover",
   "Rich Dad Poor Dad Kiyosaki",
@@ -303,10 +353,33 @@ async function loadContemporary(filters) {
   return uniqueBooks(picked).filter((book) => inYearRange(book, filters));
 }
 
+function matchingExtras(query, featured, filters) {
+  const key = query.trim().toLowerCase().replace(/\s+/g, " ");
+  return EXTRA_BOOKS.filter((book) => {
+    if (!matchesLanguage(book, filters.language) || !inYearRange(book, filters)) {
+      return false;
+    }
+    if (featured) {
+      return true;
+    }
+    if (!key) {
+      return false;
+    }
+    const hay = (book.title + " " + book.authors).toLowerCase();
+    if (hay.indexOf(key) !== -1) {
+      return true;
+    }
+    return (book.searchKeys || []).some(
+      (item) => key.indexOf(item) !== -1 || (item.indexOf(key) !== -1 && key.length >= 5)
+    );
+  });
+}
+
 export async function searchBooks(query, filters) {
   const language = filters.language;
   const q = localizeQuery(query, language);
   const featured = q === "subject:fiction" || q === RU_FEATURED;
+  const extras = matchingExtras(query, featured, filters);
   const works = await searchWorks(q, filters, 100);
   let books = uniqueBooks(
     works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters))
@@ -331,7 +404,9 @@ export async function searchBooks(query, filters) {
 
   if (featured) {
     const modern = await loadContemporary(filters);
-    books = uniqueBooks(modern.concat(books));
+    books = uniqueBooks(extras.concat(modern).concat(books));
+  } else {
+    books = uniqueBooks(extras.concat(books));
   }
 
   return {
@@ -341,6 +416,13 @@ export async function searchBooks(query, filters) {
 }
 
 export async function loadWork(book) {
+  if (book.local || (book.id && book.id.indexOf("/works/local-") === 0)) {
+    return {
+      ...book,
+      description: book.description || "",
+      subjects: book.subjects || [],
+    };
+  }
   const data = await readJson(WORK_URL + book.id + ".json");
   const extraSubjects = asList(data.subjects).slice(0, 10).map((item) => String(item));
   const subjects = extraSubjects.length > 0 ? extraSubjects : book.subjects;

@@ -183,7 +183,7 @@ export function renderDetail(root, work, onShelf) {
   } else {
     actions.append(makeButton("save", work.id, "Добавить на полку", ""));
   }
-  if (work.id && work.id.indexOf("/works/") === 0) {
+  if (work.id && work.id.indexOf("/works/OL") === 0) {
     actions.append(makeOpenLibraryLink(work.id));
   }
   body.append(actions);
