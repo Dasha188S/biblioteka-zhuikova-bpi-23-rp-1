@@ -173,31 +173,188 @@ const STRINGS = {
 };
 
 const BOOK_NAMES = [
-  { ids: ["/works/OL34322905W"], en: "Mara i Morok", ru: "Мара и Морок", authorEn: "Arden Liya", authorRu: "Лия Арден" },
-  { ids: ["/works/OL34322906W"], en: "Mara i Morok. Osobennaia Ten", ru: "Мара и Морок. Особенная Тень", authorEn: "Arden Liia", authorRu: "Лия Арден" },
-  { ids: ["/works/OL18020194W"], en: "It Ends With Us", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
-  { ids: ["/works/OL2010879W"], en: "Rich Dad, Poor Dad", ru: "Богатый папа, бедный папа", authorEn: "Robert T. Kiyosaki", authorRu: "Роберт Кийосаки" },
-  { en: "Rich Dad Poor Dad", ru: "Богатый папа, бедный папа", authorEn: "Robert T. Kiyosaki", authorRu: "Роберт Кийосаки" },
-  { ids: ["/works/OL18147687W"], en: "The Body Keeps the Score", ru: "Тело помнит всё", authorEn: "Bessel van der Kolk", authorRu: "Бессел ван дер Колк" },
-  { ids: ["/works/OL66554W"], en: "Pride and Prejudice", ru: "Гордость и предубеждение", authorEn: "Jane Austen", authorRu: "Джейн Остин" },
-  { ids: ["/works/local-princess-ardena"], en: "The Games of Kings. Princess Arden", ru: "Игры королей. Принцесса Ардена", authorEn: "Sophie Henri", authorRu: "Софи Анри" },
-  { en: "Atomic Habits", ru: "Атомные привычки", authorEn: "James Clear", authorRu: "Джеймс Клир" },
-  { en: "The Hunger Games", ru: "Голодные игры", authorEn: "Suzanne Collins", authorRu: "Сьюзен Коллинз" },
-  { en: "Twilight", ru: "Сумерки", authorEn: "Stephenie Meyer", authorRu: "Стефани Майер" },
-  { en: "Fourth Wing", ru: "Четвёртое крыло", authorEn: "Rebecca Yarros", authorRu: "Ребекка Яррос" },
-  { en: "A Court of Thorns and Roses", ru: "Двор шипов и роз", authorEn: "Sarah J. Maas", authorRu: "Сара Маас" },
-  { en: "The Midnight Library", ru: "Полночная библиотека", authorEn: "Matt Haig", authorRu: "Мэтт Хейг" },
-  { en: "Normal People", ru: "Нормальные люди", authorEn: "Sally Rooney", authorRu: "Салли Руни" },
-  { en: "Project Hail Mary", ru: "Проект «Аве Мария»", authorEn: "Andy Weir", authorRu: "Энди Вейер" },
-  { en: "The Seven Husbands of Evelyn Hugo", ru: "Семь мужей Эвелин Хьюго", authorEn: "Taylor Jenkins Reid", authorRu: "Тейлор Дженкинс Рейд" },
-  { en: "Where the Crawdads Sing", ru: "Там, где раки поют", authorEn: "Delia Owens", authorRu: "Дилия Оуэнс" },
-  { en: "Ugly Love", ru: "Уродливая любовь", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
-  { en: "Verity", ru: "Верити", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
-  { en: "1984", ru: "1984", authorEn: "George Orwell", authorRu: "Джордж Оруэлл" },
-  { en: "Dune", ru: "Дюна", authorEn: "Frank Herbert", authorRu: "Фрэнк Герберт" },
-  { en: "Harry Potter", ru: "Гарри Поттер", authorEn: "J. K. Rowling", authorRu: "Дж. К. Роулинг" },
-  { en: "It Ends with Us", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
-  { en: "Это заканчивается нами", ru: "Твоё сердце будет разбито", authorEn: "Colleen Hoover", authorRu: "Колин Гувер" },
+  {
+    ids: ["/works/OL34322905W"],
+    en: "Mara i Morok",
+    ru: "Мара и Морок",
+    authorEn: "Arden Liya",
+    authorRu: "Лия Арден",
+    ruAbout: "Фэнтези Лии Арден. Мара оказывается связана с Мороком, и привычный мир больше не кажется безопасным.",
+  },
+  {
+    ids: ["/works/OL34322906W"],
+    en: "Mara i Morok. Osobennaia Ten",
+    ru: "Мара и Морок. Особенная Тень",
+    authorEn: "Arden Liia",
+    authorRu: "Лия Арден",
+    ruAbout: "Продолжение истории Мары и Морока: тень прошлого не отпускает, и цена силы становится выше.",
+  },
+  {
+    ids: ["/works/OL18020194W"],
+    en: "It Ends With Us",
+    ru: "Твоё сердце будет разбито",
+    authorEn: "Colleen Hoover",
+    authorRu: "Колин Гувер",
+    ruAbout: "Роман Колин Гувер о Лили Блум и отношениях, из которых очень трудно уйти, даже когда любовь причиняет боль.",
+  },
+  {
+    ids: ["/works/OL2010879W"],
+    en: "Rich Dad, Poor Dad",
+    ru: "Богатый папа, бедный папа",
+    authorEn: "Robert T. Kiyosaki",
+    authorRu: "Роберт Кийосаки",
+    ruAbout: "Роберт Кийосаки сравнивает привычки «бедного папы» и «богатого папы» и объясняет, как по-разному люди думают о деньгах.",
+  },
+  {
+    en: "Rich Dad Poor Dad",
+    ru: "Богатый папа, бедный папа",
+    authorEn: "Robert T. Kiyosaki",
+    authorRu: "Роберт Кийосаки",
+    ruAbout: "Роберт Кийосаки сравнивает привычки «бедного папы» и «богатого папы» и объясняет, как по-разному люди думают о деньгах.",
+  },
+  {
+    ids: ["/works/OL18147687W"],
+    en: "The Body Keeps the Score",
+    ru: "Тело помнит всё",
+    authorEn: "Bessel van der Kolk",
+    authorRu: "Бессел ван дер Колк",
+    ruAbout: "Книга психиатра Бессела ван дер Колка о травме: как она остаётся в теле и мозге и какие способы помогают восстанавливаться.",
+  },
+  {
+    ids: ["/works/OL66554W"],
+    en: "Pride and Prejudice",
+    ru: "Гордость и предубеждение",
+    authorEn: "Jane Austen",
+    authorRu: "Джейн Остин",
+    ruAbout: "Роман Джейн Остин. Элизабет Беннет сталкивается с гордыней мистера Дарси. Сначала они судят друг друга слишком быстро, но со временем предрассудки слабеют.",
+  },
+  {
+    ids: ["/works/local-princess-ardena"],
+    en: "The Games of Kings. Princess Arden",
+    ru: "Игры королей. Принцесса Ардена",
+    authorEn: "Sophie Henri",
+    authorRu: "Софи Анри",
+    ruAbout: "Романтическое фэнтези Софи Анри. Принцесса Ардена оказывается между долгом двора, интригами и своим выбором.",
+  },
+  {
+    en: "Atomic Habits",
+    ru: "Атомные привычки",
+    authorEn: "James Clear",
+    authorRu: "Джеймс Клир",
+    ruAbout: "Джеймс Клир о маленьких привычках, которые по чуть-чуть складываются в большие перемены.",
+  },
+  {
+    en: "The Hunger Games",
+    ru: "Голодные игры",
+    authorEn: "Suzanne Collins",
+    authorRu: "Сьюзен Коллинз",
+    ruAbout: "Катнисс Эвердин выходит на Голодные игры, чтобы спасти сестру, и бросает вызов жестокому Капитолию.",
+  },
+  {
+    en: "Twilight",
+    ru: "Сумерки",
+    authorEn: "Stephenie Meyer",
+    authorRu: "Стефани Майер",
+    ruAbout: "Белла Свон переезжает в Форкс и влюбляется в вампира Эдварда Каллена.",
+  },
+  {
+    en: "Fourth Wing",
+    ru: "Четвёртое крыло",
+    authorEn: "Rebecca Yarros",
+    authorRu: "Ребекка Яррос",
+    ruAbout: "Вайолет попадает в военный колледж наездников драконов, где выжить важнее, чем просто учиться.",
+  },
+  {
+    en: "A Court of Thorns and Roses",
+    ru: "Двор шипов и роз",
+    authorEn: "Sarah J. Maas",
+    authorRu: "Сара Маас",
+    ruAbout: "Фейра оказывается в мире фейри и заключает опасный договор, от которого зависит её судьба.",
+  },
+  {
+    en: "The Midnight Library",
+    ru: "Полночная библиотека",
+    authorEn: "Matt Haig",
+    authorRu: "Мэтт Хейг",
+    ruAbout: "Нора попадает в библиотеку между жизнью и смертью и пробует другие варианты своей судьбы.",
+  },
+  {
+    en: "Normal People",
+    ru: "Нормальные люди",
+    authorEn: "Sally Rooney",
+    authorRu: "Салли Руни",
+    ruAbout: "История Коннелла и Марианны: они сближаются, отдаляются и снова ищут друг друга.",
+  },
+  {
+    en: "Project Hail Mary",
+    ru: "Проект «Аве Мария»",
+    authorEn: "Andy Weir",
+    authorRu: "Энди Вейер",
+    ruAbout: "Астронавт Рэйленд Грейс просыпается в одиночной миссии, от которой зависит Земля.",
+  },
+  {
+    en: "The Seven Husbands of Evelyn Hugo",
+    ru: "Семь мужей Эвелин Хьюго",
+    authorEn: "Taylor Jenkins Reid",
+    authorRu: "Тейлор Дженкинс Рейд",
+    ruAbout: "Старая голливудская звезда рассказывает журналистке правду о славе, любви и семи браках.",
+  },
+  {
+    en: "Where the Crawdads Sing",
+    ru: "Там, где раки поют",
+    authorEn: "Delia Owens",
+    authorRu: "Дилия Оуэнс",
+    ruAbout: "Кая растёт одна на болотах Северной Каролины, и её жизнь пересекается с расследованием убийства.",
+  },
+  {
+    en: "Ugly Love",
+    ru: "Уродливая любовь",
+    authorEn: "Colleen Hoover",
+    authorRu: "Колин Гувер",
+    ruAbout: "Тейт и Майлз договариваются о отношениях без чувств — и эта договорённость быстро ломается.",
+  },
+  {
+    en: "Verity",
+    ru: "Верити",
+    authorEn: "Colleen Hoover",
+    authorRu: "Колин Гувер",
+    ruAbout: "Писательница Лоуэн дописывает чужие книги и находит рукопись, которую лучше было не читать.",
+  },
+  {
+    en: "1984",
+    ru: "1984",
+    authorEn: "George Orwell",
+    authorRu: "Джордж Оруэлл",
+    ruAbout: "Роман Оруэлла о тотальном контроле: Уинстон Смит пытается мыслить свободно в мире Большого Брата.",
+  },
+  {
+    en: "Dune",
+    ru: "Дюна",
+    authorEn: "Frank Herbert",
+    authorRu: "Фрэнк Герберт",
+    ruAbout: "Пол Атрейдес оказывается на пустынной планете Арракис, где пряность, власть и выживание связаны вместе.",
+  },
+  {
+    en: "Harry Potter",
+    ru: "Гарри Поттер",
+    authorEn: "J. K. Rowling",
+    authorRu: "Дж. К. Роулинг",
+    ruAbout: "Школьник-волшебник Гарри Поттер попадает в Хогвартс и узнаёт, что его судьба связана с Волан-де-Мортом.",
+  },
+  {
+    en: "It Ends with Us",
+    ru: "Твоё сердце будет разбито",
+    authorEn: "Colleen Hoover",
+    authorRu: "Колин Гувер",
+    ruAbout: "Роман Колин Гувер о Лили Блум и отношениях, из которых очень трудно уйти, даже когда любовь причиняет боль.",
+  },
+  {
+    en: "Это заканчивается нами",
+    ru: "Твоё сердце будет разбито",
+    authorEn: "Colleen Hoover",
+    authorRu: "Колин Гувер",
+    ruAbout: "Роман Колин Гувер о Лили Блум и отношениях, из которых очень трудно уйти, даже когда любовь причиняет боль.",
+  },
 ];
 
 const BOOK_BY_ID = new Map();
@@ -262,6 +419,42 @@ export function displayAuthor(book) {
     return (hit && hit.authorEn) || fallback;
   }
   return (hit && hit.authorRu) || fallback;
+}
+
+function hasCyrillic(text) {
+  return /[А-Яа-яЁё]/.test(String(text || ""));
+}
+
+export function titleIsRussian(book) {
+  return hasCyrillic(displayTitle(book));
+}
+
+function wantsRussianAbout(book) {
+  const hit = lookupBook(book);
+  const title = displayTitle(book);
+  return hasCyrillic(title) || (locale !== "en" && hit && title === hit.ru);
+}
+
+export function displayDescription(book) {
+  const hit = lookupBook(book);
+  const raw = String(book.description || "").trim();
+  if (wantsRussianAbout(book)) {
+    if (hit && hit.ruAbout) {
+      return hit.ruAbout;
+    }
+    if (hasCyrillic(raw)) {
+      return raw;
+    }
+    return "";
+  }
+  return raw;
+}
+
+export function emptyDescription(book) {
+  if (wantsRussianAbout(book)) {
+    return "Описание на русском в каталоге не найдено.";
+  }
+  return t("noDescription");
 }
 
 export function t(key, vars) {

@@ -3,8 +3,8 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverSources } from "./api.js?v=10";
-import { displayAuthor, displayTitle, t } from "./i18n.js?v=10";
+import { coverSources } from "./api.js?v=11";
+import { displayAuthor, displayDescription, displayTitle, emptyDescription, t } from "./i18n.js?v=11";
 
 const STATUS_KEYS = ["want", "reading", "done"];
 
@@ -100,10 +100,7 @@ function makeStatusSelect(id, current) {
 }
 
 function aboutText(work) {
-  if (work.local) {
-    return t("extraArdenAbout");
-  }
-  return work.description || "";
+  return displayDescription(work);
 }
 
 export function showMessage(box, text, kind) {
@@ -187,7 +184,7 @@ export function renderDetail(root, work, onShelf) {
       }
     });
   } else {
-    about.append(el("p", "muted", t("noDescription")));
+    about.append(el("p", "muted", emptyDescription(work)));
   }
   body.append(about);
 
