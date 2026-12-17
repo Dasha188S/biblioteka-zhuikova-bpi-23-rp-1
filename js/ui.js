@@ -3,7 +3,7 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverSources } from "./api.js";
+import { coverSources } from "./api.js?v=7";
 
 export const STATUS_LABEL = {
   want: "Хочу прочитать",
@@ -187,13 +187,6 @@ export function renderDetail(root, work, onShelf) {
     actions.append(makeOpenLibraryLink(work.id));
   }
   body.append(actions);
-  body.append(
-    el(
-      "p",
-      "muted",
-      "Полный текст в этом приложении не открывается. На Open Library у части книг есть Read или Borrow."
-    )
-  );
 
   layout.append(body);
   root.append(layout);
