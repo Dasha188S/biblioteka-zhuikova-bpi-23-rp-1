@@ -3,8 +3,9 @@
   Поиск книг, карточка издания и личная полка в localStorage.
 */
 
-import { loadWork, searchBooks } from "./api.js?v=7";
-import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=7";
+import { loadWork, searchBooks } from "./api.js?v=8";
+import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=8";
+import { applyStatic, currentLocale, setLocale, t } from "./i18n.js?v=8";
 import {
   renderCatalog,
   renderChips,
@@ -12,20 +13,20 @@ import {
   renderShelf,
   setShelfCount,
   showMessage,
-} from "./ui.js?v=7";
+} from "./ui.js?v=8";
 
 const FEATURED_QUERY = "subject:fiction";
 const CHIPS = [
-  { label: "Достоевский", query: "Dostoevsky" },
-  { label: "Гарри Поттер", query: "Harry Potter" },
-  { label: "Мара и Морок", query: "Mara i Morok" },
-  { label: "Остин", query: "Pride and Prejudice" },
-  { label: "Тело помнит всё", query: "The Body Keeps the Score" },
-  { label: "Ардена", query: "Принцесса Ардена" },
-  { label: "Хоовер", query: "Colleen Hoover" },
-  { label: "Кийосаки", query: "Rich Dad Poor Dad" },
-  { label: "Голодные игры", query: "The Hunger Games" },
-  { label: "Сумерки", query: "Twilight Meyer" },
+  { ru: "Достоевский", en: "Dostoevsky", query: "Dostoevsky" },
+  { ru: "Гарри Поттер", en: "Harry Potter", query: "Harry Potter" },
+  { ru: "Мара и Морок", en: "Mara i Morok", query: "Mara i Morok" },
+  { ru: "Остин", en: "Austen", query: "Pride and Prejudice" },
+  { ru: "Тело помнит всё", en: "The Body Keeps the Score", query: "The Body Keeps the Score" },
+  { ru: "Ардена", en: "Arden", query: "Принцесса Ардена" },
+  { ru: "Хоовер", en: "Hoover", query: "Colleen Hoover" },
+  { ru: "Кийосаки", en: "Kiyosaki", query: "Rich Dad Poor Dad" },
+  { ru: "Голодные игры", en: "Hunger Games", query: "The Hunger Games" },
+  { ru: "Сумерки", en: "Twilight", query: "Twilight Meyer" },
 ];
 
 const messages = document.querySelector("#messages");
@@ -55,13 +56,38 @@ let found = [];
 let currentWork = null;
 let searchTimer = 0;
 let requestId = 0;
-let lastQueryLabel = "подборка";
+let lastQueryLabel = "";
 
 function errorText(error) {
   if (error instanceof TypeError) {
-    return "Нет соединения с сервером.";
+    return t("errNetwork");
   }
-  return error.message;
+  const msg = error && error.message ? String(error.message) : "";
+  if (msg.indexOf("HTTP ") === 0) {
+    return t("errHttp", { code: msg.slice(5) });
+  }
+  return msg;
+}
+
+function chipsForUi() {
+  const lang = currentLocale();
+  return CHIPS.map((chip) => ({
+    query: chip.query,
+    label: lang === "en" ? chip.en : chip.ru,
+  }));
+}
+
+function paintInterface() {
+  setLocale(languageSelect.value);
+  applyStatic();
+  renderChips(chipsRoot, chipsForUi());
+  paintShelf();
+  if (currentWork && !detailView.hidden) {
+    renderDetail(detailRoot, currentWork, bookById(currentWork.id, shelf));
+  }
+  if (found.length > 0 && !catalogView.hidden) {
+    renderCatalog(catalogRoot, found, t("emptyCatalog"));
+  }
 }
 
 function bookById(id, list) {
@@ -87,10 +113,10 @@ function readFilters() {
   const from = parseYear(yearFromInput);
   const to = parseYear(yearToInput);
   if (!from.ok || !to.ok) {
-    return { error: "Год укажите четырьмя цифрами, от 1000 до 2026." };
+    return { error: t("yearFormat") };
   }
   if (from.value !== null && to.value !== null && from.value > to.value) {
-    return { error: "Год «от» не может быть больше года «до»." };
+    return { error: t("yearOrder") };
   }
   return {
     error: "",
@@ -115,7 +141,7 @@ function visibleShelf() {
   items.sort((left, right) => {
     const mode = shelfSort.value;
     if (mode === "title") {
-      return left.title.localeCompare(right.title, "ru");
+      return left.title.localeCompare(right.title, currentLocale() === "en" ? "en" : "ru");
     }
     if (mode === "year") {
       return (right.year || 0) - (left.year || 0);
@@ -130,9 +156,7 @@ function visibleShelf() {
 
 function paintShelf() {
   setShelfCount(shelfCount, shelf.length);
-  const emptyText = shelf.length === 0
-    ? "На полке пока пусто. Откройте каталог и нажмите «На полку»."
-    : "На полке нет книг по этому фильтру.";
+  const emptyText = shelf.length === 0 ? t("emptyShelf") : t("emptyShelfFilter");
   renderShelf(shelfRoot, visibleShelf(), emptyText);
 }
 
@@ -143,7 +167,7 @@ function remember() {
     return true;
   } catch (error) {
     console.error(error);
-    showMessage(messages, "Не удалось сохранить полку. На странице она есть, но пропадёт после обновления.", "error");
+    showMessage(messages, t("errShelf"), "error");
     paintShelf();
     return false;
   }
@@ -161,7 +185,7 @@ function showView(name) {
 async function applySearch(query, fromChip) {
   const trimmed = query.trim();
   if (trimmed.length === 1) {
-    showMessage(messages, "Для поиска введите хотя бы 2 символа.", "error");
+    showMessage(messages, t("searchShort"), "error");
     return;
   }
 
@@ -172,13 +196,16 @@ async function applySearch(query, fromChip) {
   }
 
   const current = ++requestId;
-  const label = trimmed || "художественная литература";
+  const label = trimmed || t("fiction");
   lastQueryLabel = fromChip || label;
+  if (!trimmed && !fromChip) {
+    lastQueryLabel = t("featured");
+  }
   const filters = { ...parsed.filters };
   if (!trimmed && !filters.sort && filters.language !== "rus") {
     filters.sort = "editions";
   }
-  showMessage(messages, "Загрузка...", "info");
+  showMessage(messages, t("loading"), "info");
   catalogMeta.textContent = "";
   try {
     const result = await searchBooks(trimmed || FEATURED_QUERY, filters);
@@ -186,42 +213,42 @@ async function applySearch(query, fromChip) {
       return;
     }
     found = result.books;
-    renderCatalog(catalogRoot, found, "Книги не найдены");
+    renderCatalog(catalogRoot, found, t("emptyCatalog"));
     catalogMeta.textContent = found.length === 0
       ? ""
-      : "Показано " + found.length + " из " + result.total + " · запрос: " + lastQueryLabel;
+      : t("shown", { n: found.length, total: result.total, q: lastQueryLabel });
     showMessage(
       messages,
-      found.length === 0 ? "Книги не найдены. Измените запрос или фильтры." : "Найдено изданий: " + result.total + ".",
+      found.length === 0 ? t("notFound") : t("found", { n: result.total }),
       found.length === 0 ? "error" : "ok"
     );
   } catch (error) {
     if (current !== requestId) {
       return;
     }
-    showMessage(messages, "Не удалось выполнить поиск. " + errorText(error) + " Повторите запрос.", "error");
+    showMessage(messages, t("errSearch", { err: errorText(error) }), "error");
   }
 }
 
 async function openBook(book) {
-  showMessage(messages, "Загрузка...", "info");
+  showMessage(messages, t("loading"), "info");
   try {
     const work = await loadWork(book);
     currentWork = work;
     renderDetail(detailRoot, work, bookById(work.id, shelf));
     showView("detail");
-    showMessage(messages, "Карточка: " + work.title + ".", "ok");
+    showMessage(messages, t("cardOf", { title: work.title }), "ok");
   } catch (error) {
     currentWork = book;
     renderDetail(detailRoot, { ...book, description: "" }, bookById(book.id, shelf));
     showView("detail");
-    showMessage(messages, "Карточка открыта без описания. " + errorText(error), "error");
+    showMessage(messages, t("cardNoDesc", { err: errorText(error) }), "error");
   }
 }
 
 function addToShelf(book) {
   if (bookById(book.id, shelf)) {
-    showMessage(messages, "«" + book.title + "» уже есть на полке.", "error");
+    showMessage(messages, t("already", { title: book.title }), "error");
     return;
   }
   shelf.push(toShelfItem(book, "want"));
@@ -229,7 +256,7 @@ function addToShelf(book) {
     if (currentWork && currentWork.id === book.id) {
       renderDetail(detailRoot, currentWork, bookById(book.id, shelf));
     }
-    showMessage(messages, "Добавлено на полку: " + book.title + ".", "ok");
+    showMessage(messages, t("added", { title: book.title }), "ok");
   }
 }
 
@@ -243,7 +270,7 @@ function removeFromShelf(id) {
     if (currentWork && currentWork.id === id) {
       renderDetail(detailRoot, currentWork, null);
     }
-    showMessage(messages, "Книга убрана с полки.", "ok");
+    showMessage(messages, t("removed"), "ok");
   }
 }
 
@@ -257,7 +284,7 @@ function changeStatus(id, status) {
     if (currentWork && currentWork.id === id) {
       renderDetail(detailRoot, currentWork, book);
     }
-    showMessage(messages, "Статус обновлён: " + book.title + ".", "ok");
+    showMessage(messages, t("statusUpdated", { title: book.title }), "ok");
   }
 }
 
@@ -274,7 +301,12 @@ searchInput.addEventListener("input", () => {
   }, 400);
 });
 
-[languageSelect, yearFromInput, yearToInput, sortSelect].forEach((node) => {
+languageSelect.addEventListener("change", () => {
+  paintInterface();
+  applySearch(searchInput.value, searchInput.value.trim() ? "" : t("featured"));
+});
+
+[yearFromInput, yearToInput, sortSelect].forEach((node) => {
   node.addEventListener("change", () => {
     applySearch(searchInput.value, searchInput.value.trim() ? "" : lastQueryLabel);
   });
@@ -369,9 +401,8 @@ shelfSort.addEventListener("change", paintShelf);
 
 const loaded = loadShelf();
 shelf = loaded.books;
-paintShelf();
-renderChips(chipsRoot, CHIPS);
+paintInterface();
 if (loaded.warning) {
-  showMessage(messages, loaded.warning, "error");
+  showMessage(messages, t("shelfCorrupt"), "error");
 }
-applySearch("", "подборка");
+applySearch("", t("featured"));

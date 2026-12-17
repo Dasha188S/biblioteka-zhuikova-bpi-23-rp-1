@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=7" />
-    <script src="js/app.js?v=7" type="module"></script>
+    <link rel="stylesheet" href="style.css?v=8" />
+    <script src="js/app.js?v=8" type="module"></script>
   </head>
   <body>
     <header class="top">
@@ -19,14 +19,15 @@
         <div class="brand">
           <span class="mark" aria-hidden="true"></span>
           <div>
-            <p class="eyebrow">Клиентское приложение</p>
-            <h1>Библиотека</h1>
+            <p class="eyebrow" data-i18n="eyebrow">Клиентское приложение</p>
+            <h1 data-i18n="title">Библиотека</h1>
           </div>
         </div>
         <nav>
-          <button type="button" data-view="catalog" class="active">Каталог</button>
+          <button type="button" data-view="catalog" class="active" data-i18n="navCatalog">Каталог</button>
           <button type="button" data-view="shelf">
-            Моя полка <span id="shelf-count">0</span>
+            <span data-i18n="navShelf">Моя полка</span>
+            <span id="shelf-count">0</span>
           </button>
         </nav>
       </div>
@@ -37,47 +38,62 @@
 
       <section id="catalog-view">
         <div class="hero">
-          <h2>Каталог книг Open Library</h2>
-          <p>Ищите издание, открывайте карточку и сохраняйте его на личную полку.</p>
+          <h2 data-i18n="heroTitle">Каталог книг Open Library</h2>
+          <p data-i18n="heroText">Ищите издание, открывайте карточку и сохраняйте его на личную полку.</p>
         </div>
 
         <form id="search-form" class="search-card">
           <label class="grow">
-            Название или автор
+            <span data-i18n="searchLabel">Название или автор</span>
             <input
               id="search"
               type="search"
               autocomplete="off"
+              data-i18n-placeholder="searchPlaceholder"
               placeholder="Например: Mara i Morok, Hoover, Kiyosaki"
             />
           </label>
           <label>
-            Язык
+            <span data-i18n="language">Язык</span>
             <select id="language">
-              <option value="">Все</option>
-              <option value="rus">Русский</option>
-              <option value="eng">Английский</option>
+              <option value="" data-i18n="langAll">Все</option>
+              <option value="rus" data-i18n="langRu">Русский</option>
+              <option value="eng" data-i18n="langEn">Английский</option>
             </select>
           </label>
           <label>
-            Год от
-            <input id="year-from" type="number" min="1000" max="2026" placeholder="от" />
+            <span data-i18n="yearFrom">Год от</span>
+            <input
+              id="year-from"
+              type="number"
+              min="1000"
+              max="2026"
+              data-i18n-placeholder="yearFromPh"
+              placeholder="от"
+            />
           </label>
           <label>
-            Год до
-            <input id="year-to" type="number" min="1000" max="2026" placeholder="до" />
+            <span data-i18n="yearTo">Год до</span>
+            <input
+              id="year-to"
+              type="number"
+              min="1000"
+              max="2026"
+              data-i18n-placeholder="yearToPh"
+              placeholder="до"
+            />
           </label>
           <label>
-            Сортировка
+            <span data-i18n="sort">Сортировка</span>
             <select id="sort">
-              <option value="">По релевантности</option>
-              <option value="editions">По числу изданий</option>
-              <option value="rating">По рейтингу</option>
-              <option value="new">Сначала новые</option>
-              <option value="old">Сначала старые</option>
+              <option value="" data-i18n="sortRelevance">По релевантности</option>
+              <option value="editions" data-i18n="sortEditions">По числу изданий</option>
+              <option value="rating" data-i18n="sortRating">По рейтингу</option>
+              <option value="new" data-i18n="sortNew">Сначала новые</option>
+              <option value="old" data-i18n="sortOld">Сначала старые</option>
             </select>
           </label>
-          <button type="submit" class="search-btn">Найти</button>
+          <button type="submit" class="search-btn" data-i18n="find">Найти</button>
         </form>
 
         <div id="chips" class="chips"></div>
@@ -86,36 +102,42 @@
       </section>
 
       <section id="detail-view" hidden>
-        <button type="button" id="back-catalog" class="ghost">← К каталогу</button>
+        <button type="button" id="back-catalog" class="ghost" data-i18n="backCatalog">← К каталогу</button>
         <div id="detail"></div>
       </section>
 
       <section id="shelf-view" hidden>
         <div class="hero compact">
-          <h2>Моя полка</h2>
-          <p>Книги, которые вы сохранили. Статус и список не пропадут после обновления.</p>
+          <h2 data-i18n="shelfTitle">Моя полка</h2>
+          <p data-i18n="shelfText">Книги, которые вы сохранили. Статус и список не пропадут после обновления.</p>
         </div>
         <div class="toolbar">
           <label class="grow">
-            Поиск на полке
-            <input id="shelf-search" type="search" autocomplete="off" placeholder="Название или автор" />
+            <span data-i18n="shelfSearch">Поиск на полке</span>
+            <input
+              id="shelf-search"
+              type="search"
+              autocomplete="off"
+              data-i18n-placeholder="shelfSearchPh"
+              placeholder="Название или автор"
+            />
           </label>
           <label>
-            Статус
+            <span data-i18n="status">Статус</span>
             <select id="shelf-status">
-              <option value="">Все</option>
-              <option value="want">Хочу прочитать</option>
-              <option value="reading">Читаю</option>
-              <option value="done">Прочитано</option>
+              <option value="" data-i18n="statusAll">Все</option>
+              <option value="want" data-i18n="statusWant">Хочу прочитать</option>
+              <option value="reading" data-i18n="statusReading">Читаю</option>
+              <option value="done" data-i18n="statusDone">Прочитано</option>
             </select>
           </label>
           <label>
-            Сортировка
+            <span data-i18n="sort">Сортировка</span>
             <select id="shelf-sort">
-              <option value="added">Сначала новые записи</option>
-              <option value="title">По названию</option>
-              <option value="year">По году</option>
-              <option value="status">По статусу</option>
+              <option value="added" data-i18n="sortAdded">Сначала новые записи</option>
+              <option value="title" data-i18n="sortTitle">По названию</option>
+              <option value="year" data-i18n="sortYear">По году</option>
+              <option value="status" data-i18n="sortStatus">По статусу</option>
             </select>
           </label>
         </div>

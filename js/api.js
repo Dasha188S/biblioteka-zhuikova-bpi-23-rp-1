@@ -117,7 +117,7 @@ async function readJson(url) {
   }
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error("Сервер ответил с кодом " + response.status);
+    throw new Error("HTTP " + response.status);
   }
   const data = await response.json();
   cache.set(url, data);

@@ -194,6 +194,11 @@ a.ghost:hover {
   background: #e8d5be;
 }
 
+nav button {
+  display: inline-flex;
+  align-items: center;
+}
+
 nav button.active {
   background: #c4a574;
   color: #2a1814;

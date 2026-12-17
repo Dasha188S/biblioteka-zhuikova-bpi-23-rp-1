@@ -3,13 +3,20 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverSources } from "./api.js?v=7";
+import { coverSources } from "./api.js?v=8";
+import { t } from "./i18n.js?v=8";
 
-export const STATUS_LABEL = {
-  want: "Хочу прочитать",
-  reading: "Читаю",
-  done: "Прочитано",
-};
+const STATUS_KEYS = ["want", "reading", "done"];
+
+function statusLabel(key) {
+  if (key === "want") {
+    return t("statusWant");
+  }
+  if (key === "reading") {
+    return t("statusReading");
+  }
+  return t("statusDone");
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -23,11 +30,11 @@ function el(tag, className, text) {
 }
 
 function authorsOf(book) {
-  return book.authors || "Автор не указан";
+  return book.authors || t("authorUnknown");
 }
 
 function yearOf(book) {
-  return book.year ? String(book.year) : "год не указан";
+  return book.year ? String(book.year) : t("yearUnknown");
 }
 
 function makeCover(book, size) {
@@ -68,8 +75,31 @@ function makeOpenLibraryLink(id) {
   link.href = "https://openlibrary.org" + id;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "Открыть на Open Library";
+  link.textContent = t("openOL");
   return link;
+}
+
+function makeStatusSelect(id, current) {
+  const select = document.createElement("select");
+  select.dataset.action = "status";
+  select.dataset.id = id;
+  STATUS_KEYS.forEach((key) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = statusLabel(key);
+    if (key === current) {
+      option.selected = true;
+    }
+    select.append(option);
+  });
+  return select;
+}
+
+function aboutText(work) {
+  if (work.local) {
+    return t("extraArdenAbout");
+  }
+  return work.description || "";
 }
 
 export function showMessage(box, text, kind) {
@@ -109,10 +139,10 @@ export function renderCatalog(root, books, emptyText) {
     const body = el("div", "card-body");
     body.append(el("h3", "", book.title));
     body.append(el("p", "by", authorsOf(book)));
-    body.append(el("p", "muted", yearOf(book) + " · изданий: " + book.editions));
+    body.append(el("p", "muted", t("editionsLine", { year: yearOf(book), n: book.editions })));
     const actions = el("div", "actions");
-    actions.append(makeButton("open", book.id, "Открыть", ""));
-    actions.append(makeButton("save", book.id, "На полку", "ghost"));
+    actions.append(makeButton("open", book.id, t("open"), ""));
+    actions.append(makeButton("save", book.id, t("onShelf"), "ghost"));
     body.append(actions);
     card.append(body);
     root.append(card);
@@ -125,38 +155,39 @@ export function renderDetail(root, work, onShelf) {
   layout.append(makeCover(work, "L"));
 
   const body = el("div", "detail-body");
-  body.append(el("p", "eyebrow", "Карточка издания"));
+  body.append(el("p", "eyebrow", t("cardEyebrow")));
   body.append(el("h2", "", work.title));
   body.append(el("p", "by", authorsOf(work)));
 
   const facts = el("ul", "facts");
   [
-    "Первая публикация: " + yearOf(work),
-    work.pages ? "Страниц: " + work.pages : "Число страниц не указано",
+    t("firstPublished", { year: yearOf(work) }),
+    work.pages ? t("pages", { n: work.pages }) : t("pagesUnknown"),
     typeof work.editions === "number"
-      ? "Изданий в каталоге: " + work.editions
-      : "Число изданий не указано",
-    onShelf ? "Уже на полке: " + STATUS_LABEL[onShelf.status] : "На полке пока нет",
+      ? t("editionsInCatalog", { n: work.editions })
+      : t("editionsUnknown"),
+    onShelf ? t("alreadyShelf", { status: statusLabel(onShelf.status) }) : t("notOnShelf"),
   ].forEach((line) => {
     facts.append(el("li", "", line));
   });
   body.append(facts);
 
   const about = el("div", "about");
-  about.append(el("h3", "", "О книге"));
-  if (work.description) {
-    work.description.split(/\n{2,}/).forEach((part) => {
+  about.append(el("h3", "", t("about")));
+  const description = aboutText(work);
+  if (description) {
+    description.split(/\n{2,}/).forEach((part) => {
       const p = el("p", "", part.trim());
       if (p.textContent) {
         about.append(p);
       }
     });
   } else {
-    about.append(el("p", "muted", "Описание в каталоге не найдено."));
+    about.append(el("p", "muted", t("noDescription")));
   }
   body.append(about);
 
-  if (work.subjects.length > 0) {
+  if (work.subjects && work.subjects.length > 0) {
     const tags = el("div", "tags");
     work.subjects.forEach((subject) => {
       tags.append(el("span", "tag", subject));
@@ -166,22 +197,10 @@ export function renderDetail(root, work, onShelf) {
 
   const actions = el("div", "actions");
   if (onShelf) {
-    const select = document.createElement("select");
-    select.dataset.action = "status";
-    select.dataset.id = work.id;
-    Object.keys(STATUS_LABEL).forEach((key) => {
-      const option = document.createElement("option");
-      option.value = key;
-      option.textContent = STATUS_LABEL[key];
-      if (key === onShelf.status) {
-        option.selected = true;
-      }
-      select.append(option);
-    });
-    actions.append(select);
-    actions.append(makeButton("remove", work.id, "Убрать с полки", "ghost"));
+    actions.append(makeStatusSelect(work.id, onShelf.status));
+    actions.append(makeButton("remove", work.id, t("removeShelf"), "ghost"));
   } else {
-    actions.append(makeButton("save", work.id, "Добавить на полку", ""));
+    actions.append(makeButton("save", work.id, t("addShelf"), ""));
   }
   if (work.id && work.id.indexOf("/works/OL") === 0) {
     actions.append(makeOpenLibraryLink(work.id));
@@ -204,25 +223,12 @@ export function renderShelf(root, books, emptyText) {
     const body = el("div", "card-body");
     body.append(el("h3", "", book.title));
     body.append(el("p", "by", authorsOf(book)));
-    body.append(el("p", "muted", yearOf(book) + " · " + STATUS_LABEL[book.status]));
-
-    const select = document.createElement("select");
-    select.dataset.action = "status";
-    select.dataset.id = book.id;
-    Object.keys(STATUS_LABEL).forEach((key) => {
-      const option = document.createElement("option");
-      option.value = key;
-      option.textContent = STATUS_LABEL[key];
-      if (key === book.status) {
-        option.selected = true;
-      }
-      select.append(option);
-    });
+    body.append(el("p", "muted", yearOf(book) + " · " + statusLabel(book.status)));
 
     const actions = el("div", "actions");
-    actions.append(makeButton("open", book.id, "Открыть", ""));
-    actions.append(select);
-    actions.append(makeButton("remove", book.id, "Убрать", "ghost"));
+    actions.append(makeButton("open", book.id, t("open"), ""));
+    actions.append(makeStatusSelect(book.id, book.status));
+    actions.append(makeButton("remove", book.id, t("remove"), "ghost"));
     body.append(actions);
     card.append(body);
     root.append(card);
