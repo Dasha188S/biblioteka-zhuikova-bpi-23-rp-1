@@ -3,9 +3,9 @@
   Поиск книг, карточка издания и личная полка в localStorage.
 */
 
-import { loadWork, searchBooks } from "./api.js?v=9";
-import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=9";
-import { applyStatic, currentLocale, displayTitle, setLocale, t } from "./i18n.js?v=9";
+import { loadWork, searchBooks } from "./api.js?v=10";
+import { loadShelf, saveShelf, toShelfItem } from "./storage.js?v=10";
+import { applyStatic, currentLocale, displayTitle, setLocale, t } from "./i18n.js?v=10";
 import {
   renderCatalog,
   renderChips,
@@ -13,7 +13,7 @@ import {
   renderShelf,
   setShelfCount,
   showMessage,
-} from "./ui.js?v=9";
+} from "./ui.js?v=10";
 
 const FEATURED_QUERY = "subject:fiction";
 const CHIPS = [

@@ -249,25 +249,19 @@ export function currentLocale() {
 
 export function displayTitle(book) {
   const hit = lookupBook(book);
-  if (catalogLang === "eng") {
+  if (locale === "en") {
     return (hit && hit.en) || book.title;
   }
-  if (catalogLang === "rus") {
-    return (hit && hit.ru) || book.title;
-  }
-  return book.title;
+  return (hit && hit.ru) || book.title;
 }
 
 export function displayAuthor(book) {
   const hit = lookupBook(book);
   const fallback = book.authors || "";
-  if (catalogLang === "eng") {
+  if (locale === "en") {
     return (hit && hit.authorEn) || fallback;
   }
-  if (catalogLang === "rus") {
-    return (hit && hit.authorRu) || fallback;
-  }
-  return fallback;
+  return (hit && hit.authorRu) || fallback;
 }
 
 export function t(key, vars) {

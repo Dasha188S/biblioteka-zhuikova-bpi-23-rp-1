@@ -3,8 +3,8 @@
   Названия книг и описания с сервера не вставляются как HTML.
 */
 
-import { coverSources } from "./api.js?v=9";
-import { displayAuthor, displayTitle, t } from "./i18n.js?v=9";
+import { coverSources } from "./api.js?v=10";
+import { displayAuthor, displayTitle, t } from "./i18n.js?v=10";
 
 const STATUS_KEYS = ["want", "reading", "done"];
 
