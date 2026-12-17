@@ -245,30 +245,31 @@ async function searchEditions(query, language) {
 export async function searchBooks(query, filters) {
   const language = filters.language;
   const q = localizeQuery(query, language);
-  const limit = language ? 80 : 16;
-  const works = await searchWorks(q, filters, limit);
+  const works = await searchWorks(q, filters, 100);
   let books = uniqueBooks(
     works.books.filter((book) => matchesLanguage(book, language) && inYearRange(book, filters))
   );
 
-  if (language && books.length < 16) {
+  if (language && books.length < 40) {
     const editions = await searchEditions(q, language);
     books = uniqueBooks(books.concat(editions)).filter(
       (book) => matchesLanguage(book, language) && inYearRange(book, filters)
     );
   }
 
-  books.sort((left, right) => {
-    const editions = (right.editions || 0) - (left.editions || 0);
-    if (editions !== 0) {
-      return editions;
-    }
-    return (right.coverId ? 1 : 0) - (left.coverId ? 1 : 0);
-  });
-  const visible = books.slice(0, language === "rus" ? 24 : 16);
+  if (language === "rus") {
+    books.sort((left, right) => {
+      const editions = (right.editions || 0) - (left.editions || 0);
+      if (editions !== 0) {
+        return editions;
+      }
+      return (right.coverId ? 1 : 0) - (left.coverId ? 1 : 0);
+    });
+  }
+
   return {
     total: language ? books.length : works.total,
-    books: visible,
+    books: books,
   };
 }
 
