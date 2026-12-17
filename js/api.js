@@ -11,6 +11,9 @@ const COVER_URL = "https://covers.openlibrary.org/b/id/";
 const LANG_CODE = {
   rus: "rus",
   eng: "eng",
+  fra: "fre",
+  ger: "ger",
+  spa: "spa",
 };
 
 const RU_FEATURED =
